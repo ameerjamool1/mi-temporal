@@ -1,0 +1,100 @@
+a03 – Intervals ready for KarmaLego (TRAIN only)
+Generated 2026-12-23 22:18
+Counts between 1 and 9 are shown as <10.
+
+Patients: 425 cases, 1,109 controls. Window [t0-15h, t0-3h).
+Descriptive only: no tests, not adjusted for severity.
+Checks passed: TRAIN only, all intervals inside the window, no overlap within a variable.
+
+========================================================================
+Measurement indicators
+========================================================================
+LACT_MEASURED  cases 357 / 425 (84.0%) | controls 702 / 1,109 (63.3%)
+ART_LINE       cases 193 / 425 (45.4%) | controls 375 / 1,109 (33.8%)
+
+========================================================================
+Intervals per patient: median (p10 - p90)
+========================================================================
+                               33-67
+arm P, cases             12 (5 - 20)
+arm P, controls          11 (5 - 19)
+arm F, cases             12 (5 - 20)
+arm F, controls          11 (5 - 18)
+
+========================================================================
+Intervals per patient, average (above, below, rising, falling)
+========================================================================
+                 arm P    arm F
+BP                3.14     3.13
+HR                2.12     2.06
+RR                2.29     2.34
+SPO2              1.33     1.35
+URINE             1.80     1.79
+TEMP              1.13     1.10
+together         11.81    11.77
+
+========================================================================
+Arm P – PeerNorm: patients with each concept (%), cases / controls | median hours (main width)
+========================================================================
+                               33-67   hours
+BP_ABOVE                 47.5 / 53.7     3.0
+BP_BELOW                 68.2 / 58.0     3.0
+HR_ABOVE                 56.0 / 43.5     4.0
+HR_BELOW                 40.2 / 44.7     4.0
+RR_ABOVE                 57.9 / 41.5     3.0
+RR_BELOW                 34.1 / 40.7     3.0
+SPO2_BELOW               40.2 / 43.1     3.0
+TEMP_ABOVE               51.3 / 52.0     4.1
+TEMP_BELOW               51.8 / 47.3     4.0
+URINE_ABOVE              39.1 / 53.5     2.0
+URINE_BELOW              58.6 / 51.3     2.0
+BP_DEC                   68.2 / 68.1     2.0
+BP_INC                   60.9 / 55.7     2.0
+HR_DEC                   48.0 / 46.1     2.0
+HR_INC                   44.9 / 37.0     2.0
+RR_DEC                   51.1 / 42.3     2.0
+RR_INC                   52.2 / 41.8     2.0
+SPO2_DEC                 38.1 / 31.0     2.0
+SPO2_INC                 40.2 / 28.0     2.0
+URINE_DEC                12.7 / 20.5     2.0
+URINE_INC                11.8 / 18.6     2.0
+
+========================================================================
+Arm F – fixed population: patients with each concept (%), cases / controls | median hours (main width)
+========================================================================
+                               33-67   hours
+BP_ABOVE                 42.4 / 53.7     3.0
+BP_BELOW                 70.6 / 57.9     3.0
+HR_ABOVE                 53.6 / 41.0     4.0
+HR_BELOW                 36.9 / 42.7     4.0
+RR_ABOVE                 60.0 / 41.4     3.0
+RR_BELOW                 35.5 / 45.5     3.0
+SPO2_BELOW               41.9 / 43.6     3.0
+TEMP_ABOVE               48.2 / 50.5     4.7
+TEMP_BELOW               51.5 / 47.3     4.0
+URINE_ABOVE              34.1 / 51.4     2.0
+URINE_BELOW              61.4 / 53.5     2.0
+BP_DEC                   68.2 / 68.1     2.0
+BP_INC                   60.9 / 55.7     2.0
+HR_DEC                   48.0 / 46.1     2.0
+HR_INC                   44.9 / 37.0     2.0
+RR_DEC                   51.1 / 42.3     2.0
+RR_INC                   52.2 / 41.8     2.0
+SPO2_DEC                 38.1 / 31.0     2.0
+SPO2_INC                 40.2 / 28.0     2.0
+URINE_DEC                12.7 / 20.5     2.0
+URINE_INC                11.8 / 18.6     2.0
+
+BELOW / ABOVE = below / above what is expected (the lower and the upper third), not necessarily abnormal.
+
+========================================================================
+Treatments - for the model only, NOT in the patterns: patients (%), cases / controls | intervals per patient
+========================================================================
+FLUID_BOLUS              35.1 / 26.4     0.46
+INVASIVE_VENT            49.6 / 31.9     0.37
+RATE_CONTROL             16.9 / 16.2     0.24
+SEDATION                 49.4 / 33.2     0.44
+TRANSFUSION               18.1 / 8.5     0.17
+VASOPRESSOR              41.6 / 21.5     0.34
+VASO_DOWN                28.5 / 16.8     0.37
+VASO_UP                  30.4 / 14.4     0.33

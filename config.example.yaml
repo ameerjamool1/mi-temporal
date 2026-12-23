@@ -1,0 +1,16 @@
+# Copy this file to config.yaml and write your own folders. config.yaml is never uploaded.
+# mi_temporal – settings. Relative paths are relative to the project folder.
+paths:
+  mimic: PATH_ON_YOUR_COMPUTER
+  ed: PATH_ON_YOUR_COMPUTER
+  note: PATH_ON_YOUR_COMPUTER
+  old_cohort: PATH_ON_YOUR_COMPUTER
+  data_local: data_local     # patient-level files – NEVER share
+  reports: reports           # aggregate reports – OK to share
+  figures: figures
+
+report:
+  min_cell: 10               # counts 1–9 are printed as "<10"
+
+io:
+  chunksize: 5000000         # rows per chunk when reading big MIMIC tables

@@ -1,0 +1,26 @@
+a02 – Trend intervals (TRAIN only)
+Generated 2026-12-23 22:18
+Counts between 1 and 9 are shown as <10.
+
+
+========================================================================
+Is the threshold above the ordinary change between neighbours? (controls, within the allowed gap)
+========================================================================
+HR           threshold > 15   | change median 4, p75 8, p90 14 | above the threshold 699 / 8,932 (7.8%)
+MAP          threshold > 20   | change median 6, p75 12, p90 21 | above the threshold 873 / 8,417 (10.4%)
+SBP          threshold > 25   | change median 9, p75 17, p90 28 | above the threshold 1,024 / 8,414 (12.2%)
+RR           threshold > 7    | change median 2, p75 4, p90 7 | above the threshold 869 / 8,890 (9.8%)
+SpO2         threshold > 4    | change median 1, p75 2, p90 4 | above the threshold 568 / 8,807 (6.4%)
+DBP          threshold > 20   | change median 6, p75 12, p90 20 | above the threshold 767 / 8,414 (9.1%)
+URINE        threshold > 130  | change median 22.3, p75 60, p90 130 | above the threshold 457 / 4,579 (10.0%)
+
+========================================================================
+Patients with at least one trend interval
+========================================================================
+HR           1,513 / 1,534 (98.6%)
+MAP          1,487 / 1,534 (96.9%)
+SBP          1,487 / 1,534 (96.9%)
+RR           1,512 / 1,534 (98.6%)
+SpO2         1,510 / 1,534 (98.4%)
+DBP          1,487 / 1,534 (96.9%)
+URINE        1,130 / 1,534 (73.7%)

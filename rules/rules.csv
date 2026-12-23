@@ -1,0 +1,11 @@
+id,variable,direction,anchor,unit,duration_def,td4c_low,td4c_high,source,level
+R1,MAP,below,65,mmHg,D2,55,85,SSC2021;SSC2026;Frencken2019;Nadar2022;Khanna2023,1
+R2,SBP,below,100,mmHg,D2,80,120,Sepsis3;Khanna2023,1
+R3,HR,above,100,bpm,D2,90,140,SIRS;Bularga2022;Frencken2019;Wei2024,1
+R4,ShockIndex,above,1.0,ratio,D2,0.7,1.3,Frencken2019,1
+R5,SpO2,below,90,%,D2,80,94,ICM-RPG2024;BTS2017;Bularga2022,2
+R6,RR,above,22,/min,D2,20,35,Sepsis3;SIRS,guideline
+R7,Hb,below,8,g/dL,state,7,10,AABB2023;MINT2023;Bularga2022,2
+R8,Lactate,above,2,mmol/L,state,2,4,Sepsis3;SSC2021,guideline
+R9,Temp,above,38.5,C,state,37.5,39.5,Frencken2019;SIRS,1
+R10,Temp,below,36,C,state,35,36.5,SIRS,guideline

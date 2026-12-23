@@ -1,0 +1,94 @@
+x05 - SIMILARITY FEATURES: one row per patient (summary: TRAIN only)
+Generated 2026-12-23 22:17
+Counts between 1 and 9 are shown as <10.
+
+Design: header of scripts/x_peer_reference/x05_similarity_features.py
+Window: [max(ICU admission, t0-15h), t0-3h)
+
+========================================================================
+BUILDING THE TABLE
+========================================================================
+   cohort cohort.csv: 2,557 patients (708 cases), id 'subject_id', label column 'type'
+   inputevents: vasopressor       rows 42,902
+   inputevents: dobutamine        rows 307
+   inputevents: sedation          rows 57,028
+   inputevents: beta_blocker_iv   rows 6,468
+   inputevents: transfusion       rows 3,203
+   procedureevents: invasive_vent     rows 1,533
+   procedureevents: noninvasive_vent  rows 161
+   procedureevents: crrt              rows 233
+   fluid bolus from a_treatments.parquet: rows 2,189 (note: q01 extraction starts at t0-36h, so earlier boluses are not seen)
+
+========================================================================
+ITEM IDS USED (label from d_items - check that each is the intended item)
+========================================================================
+   vasopressor       221906: Norepinephrine | 221289: Epinephrine | 221749: Phenylephrine | 222315: Vasopressin | 221662: Dopamine
+   dobutamine        221653: Dobutamine
+   sedation          222168: Propofol | 225150: Dexmedetomidine (Precedex) | 221668: Midazolam (Versed) | 221744: Fentanyl
+   beta_blocker_iv   221429: Esmolol | 225974: Metoprolol
+   transfusion       225168: Packed Red Blood Cells
+   invasive_vent     225792: Invasive Ventilation
+   noninvasive_vent  225794: Non-invasive Ventilation
+   crrt              225802: Dialysis - CRRT
+
+   patient-level table saved locally: data_local/similarity_features.parquet (2,557 patients, 42 features) - NEVER share this file
+
+========================================================================
+SUMMARY - TRAIN only: availability and how each feature splits the patients
+========================================================================
+   largest group = share of patients in the most common value: close to 100% means the feature
+   hardly separates patients; 'available' = not missing.
+   age                          available 100.0% | median (IQR): cases 72.0 (62.0-82.0) | controls 65.0 (53.0-76.0)
+   hours_hosp_to_icu            available 100.0% | median (IQR): cases 1.8 (0.7-24.8) | controls 1.8 (0.9-15.4)
+   icu_hours_at_window_start    available 100.0% | median (IQR): cases 0.0 (0.0-13.1) | controls 0.0 (0.0-8.6)
+   n_chronic                    available 100.0% | median (IQR): cases 3.0 (2.0-4.0) | controls 2.0 (1.0-3.0)
+   bmi                          available  34.5% | median (IQR): cases 28.0 (24.4-33.8) | controls 27.1 (23.2-32.1)
+   sex                          available 100.0% | groups 2 | largest  54.8%
+      cases:    M:55% F:45%
+      controls: M:55% F:45%
+   race                         available 100.0% | groups 6 | largest  67.3%
+      cases:    white:72% unknown:11% black:7% hispanic:4% other:4% asian:3%
+      controls: white:65% unknown:13% black:11% hispanic:4% asian:4% other:3%
+   bmi_group                    available  34.5% | groups 4 | largest  35.2%
+      cases:    >=30:37% 25-30:32% 18.5-25:27%
+      controls: >=30:34% 18.5-25:32% 25-30:29% <18.5:5%
+   admission_type               available 100.0% | groups 4 | largest  63.5%
+      cases:    emergency:62% urgent:17% observation:12% elective:8%
+      controls: emergency:64% urgent:14% elective:12% observation:10%
+   admission_location           available 100.0% | groups 5 | largest  55.5%
+      cases:    ED:48% transfer:26% referral:24%
+      controls: ED:59% referral:21% transfer:19% procedure:2%
+   service                      available 100.0% | groups 6 | largest  48.2%
+      cases:    medical:56% surgical:21% neuro:11% other:6% cardiac:4% trauma:2%
+      controls: medical:45% neuro:23% surgical:19% other:6% trauma:4% cardiac:2%
+   icu_type                     available 100.0% | groups 5 | largest  44.5%
+      cases:    surgical:35% medical:32% mixed:19% cardiac:12%
+      controls: surgical:48% medical:23% mixed:21% cardiac:5% neuro:3%
+   admission_reason             available 100.0% | groups 7 | largest  22.8%
+      cases:    sepsis/infection:25% GI:16% trauma/injury:16% other:15% respiratory:11% neurological:11% cardiovascular:6%
+      controls: other:26% neurological:21% trauma/injury:16% GI:13% sepsis/infection:12% respiratory:9% cardiovascular:4%
+   ed_acuity                    available  29.9% | groups 4 | largest  50.9%
+      cases:    2.0:48% 1.0:40% 3.0:12%
+      controls: 2.0:52% 1.0:34% 3.0:14%
+
+   surgery_before_icu           yes: cases 35 / 425 (8.2%)      controls 67 / 1,109 (6.0%)
+   htn                          yes: cases 296 / 425 (69.6%)    controls 688 / 1,109 (62.0%)
+   diabetes                     yes: cases 164 / 425 (38.6%)    controls 299 / 1,109 (27.0%)
+   ckd                          yes: cases 112 / 425 (26.4%)    controls 100 / 1,109 (9.0%)
+   copd                         yes: cases 89 / 425 (20.9%)     controls 155 / 1,109 (14.0%)
+   heart_failure                yes: cases 179 / 425 (42.1%)    controls 189 / 1,109 (17.0%)
+   afib                         yes: cases 170 / 425 (40.0%)    controls 263 / 1,109 (23.7%)
+   liver                        yes: cases 92 / 425 (21.6%)     controls 117 / 1,109 (10.6%)
+   cancer                       yes: cases 82 / 425 (19.3%)     controls 196 / 1,109 (17.7%)
+   prior_stroke                 yes: cases 53 / 425 (12.5%)     controls 118 / 1,109 (10.6%)
+   vasopressor_before           yes: cases 84 / 425 (19.8%)     controls 126 / 1,109 (11.4%)
+   dobutamine_before            yes: cases <10 / 425            controls <10 / 1,109
+   sedation_before              yes: cases 101 / 425 (23.8%)    controls 198 / 1,109 (17.9%)
+   beta_blocker_iv_before       yes: cases 26 / 425 (6.1%)      controls 54 / 1,109 (4.9%)
+   transfusion_before           yes: cases 50 / 425 (11.8%)     controls 58 / 1,109 (5.2%)
+   invasive_vent_before         yes: cases 105 / 425 (24.7%)    controls 219 / 1,109 (19.7%)
+   noninvasive_vent_before      yes: cases <10 / 425            controls 10 / 1,109 (0.9%)
+   crrt_before                  yes: cases <10 / 425            controls <10 / 1,109
+   fluid_bolus_before           yes: cases 60 / 425 (14.1%)     controls 109 / 1,109 (9.8%)
+
+Files: reports/x_peer_reference/x05_feature_summary.csv (+ the local patient table, not to be shared)

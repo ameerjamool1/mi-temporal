@@ -1,0 +1,25 @@
+# Everything is blocked. Only what is listed below may be uploaded.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/config.example.yaml
+!/prepare_github.py
+!/scripts/
+!/src/
+!/rules/
+!/reports/
+/scripts/**
+!/scripts/**/
+!/scripts/**/*.py
+/src/**
+!/src/**/
+!/src/**/*.py
+/rules/*
+!/rules/rules.csv
+/reports/**
+!/reports/**/
+!/reports/**/*.txt
+_old*/
+__pycache__/
+.DS_Store

@@ -1,0 +1,24 @@
+e00 – TRAIN / TEST SPLIT (aggregate)
+Generated 2026-12-08 14:34
+Counts between 1 and 9 are shown as <10.
+
+New split drawn (seed 2026, 60% train, stratified by type).
+
+========================================================================
+Patients per split
+========================================================================
+                         train              test     total
+type 1       103 / 172 (59.9%)  69 / 172 (40.1%)       172
+type 2       322 / 536 (60.1%) 214 / 536 (39.9%)       536
+control     1,109 / 1,849 (60.0%)740 / 1,849 (40.0%)     1,849
+all cases    425 / 708 (60.0%) 283 / 708 (40.0%)       708
+
+========================================================================
+Balance check (train vs test should look alike)
+========================================================================
+case     train  age median 72 | male 235 / 425 (55.3%) | in-hospital death 135 / 425 (31.8%)
+case     test   age median 72 | male 166 / 283 (58.7%) | in-hospital death 93 / 283 (32.9%)
+control  train  age median 65 | male 606 / 1,109 (54.6%) | in-hospital death 106 / 1,109 (9.6%)
+control  test   age median 66 | male 421 / 740 (56.9%) | in-hospital death 77 / 740 (10.4%)
+
+Rule: case–control comparisons in EDA and all pattern discovery use TRAIN only; TEST is opened once, at the end.

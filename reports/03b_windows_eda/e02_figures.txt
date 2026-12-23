@@ -1,0 +1,33 @@
+e02 – NUMBERS BEHIND THE EDA FIGURES (aggregate)
+Generated 2026-12-08 16:20
+Counts between 1 and 9 are shown as <10.
+
+
+========================================================================
+FIGURE 2 – patients with >= 1 value in [t0-6h, t0) (whole cohort)
+========================================================================
+   HR                       cases        706 / 708 (99.7%) | controls      1,845 / 1,849 (99.8%)
+   MAP                      cases        685 / 708 (96.8%) | controls      1,813 / 1,849 (98.1%)
+   SBP                      cases        685 / 708 (96.8%) | controls      1,813 / 1,849 (98.1%)
+   SpO2                     cases        702 / 708 (99.2%) | controls      1,845 / 1,849 (99.8%)
+   RR                       cases        705 / 708 (99.6%) | controls      1,843 / 1,849 (99.7%)
+   Temp (valid ≤ 5h)        cases        695 / 708 (98.2%) | controls      1,834 / 1,849 (99.2%)
+   Hb (valid ≤ 24h)         cases        707 / 708 (99.9%) | controls      1,833 / 1,849 (99.1%)
+   Lactate (valid ≤ 12h)    cases        547 / 708 (77.3%) | controls      1,061 / 1,849 (57.4%)
+
+========================================================================
+FIGURE 4 – patients with each abnormal state in [t0-6h, t0) (TRAIN: 425 cases / 1109 controls)
+========================================================================
+   (D2 = >= 2 consecutive measurements beyond the threshold <= 2h apart; Temp/Hb/lactate = valid value)
+   R1 MAP < 65            cases      127 / 425 (29.9%) | controls      219 / 1,109 (19.7%)
+   R2 SBP ≤ 100           cases      158 / 425 (37.2%) | controls      275 / 1,109 (24.8%)
+   R3 HR > 100            cases      166 / 425 (39.1%) | controls      308 / 1,109 (27.8%)
+   R4 ShockIndex > 1      cases       89 / 425 (20.9%) | controls      121 / 1,109 (10.9%)
+   R5 SpO2 < 90           cases        21 / 425 (4.9%) | controls        24 / 1,109 (2.2%)
+   R6 RR ≥ 22             cases      228 / 425 (53.6%) | controls      395 / 1,109 (35.6%)
+   R7 Hb < 8              cases      110 / 425 (25.9%) | controls      153 / 1,109 (13.8%)
+   R8 Lactate > 2         cases      216 / 425 (50.8%) | controls      269 / 1,109 (24.3%)
+   R9 Temp > 38.5         cases       45 / 425 (10.6%) | controls        66 / 1,109 (6.0%)
+   R10 Temp < 36          cases       78 / 425 (18.4%) | controls      132 / 1,109 (11.9%)
+
+Figures saved in figures/03b_windows_eda/ (e02_fig1 … e02_fig4). Figures 3–4 use the TRAINING set only.

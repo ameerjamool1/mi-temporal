@@ -1,0 +1,73 @@
+m01 – Do the stories help to predict the injury? (TRAIN only, cross-validation)
+Generated 2026-12-23 22:34
+Counts between 1 and 9 are shown as <10.
+
+Patients: 425 cases, 1,109 controls. 5 folds x 4 repeats. Model 1 has 111 columns.
+Mean over patients that did not take part in the learning. The rule was fixed before the results (head of the script).
+
+========================================================================
+logistic (main)
+========================================================================
+                                        AUC   worst - best fold   average precision   (guessing 0.277)
+Model 1: everything simple            0.784       0.734 - 0.845               0.623
+Model 2: + stories, PeerNorm          0.781       0.726 - 0.825               0.620
+Model 2: + stories, fixed range       0.784       0.732 - 0.830               0.624
+Only stories, PeerNorm                0.587       0.498 - 0.681               0.384
+Only stories, fixed range             0.601       0.504 - 0.692               0.391
+Differences: mean (standard error)
+   stories add, PeerNorm                      AUC -0.003 (0.004)   average precision -0.003 (0.010)   no clear difference
+   stories add, fixed range                   AUC +0.000 (0.003)   average precision +0.001 (0.005)   no clear difference
+   PeerNorm minus fixed range, model 2        AUC -0.003 (0.003)   average precision -0.004 (0.009)   no clear difference
+   PeerNorm minus fixed range, only stories   AUC -0.015 (0.022)   average precision -0.007 (0.019)   no clear difference
+
+========================================================================
+boosting (check)
+========================================================================
+                                        AUC   worst - best fold   average precision   (guessing 0.277)
+Model 1: everything simple            0.786       0.711 - 0.827               0.629
+Model 2: + stories, PeerNorm          0.786       0.726 - 0.819               0.637
+Model 2: + stories, fixed range       0.787       0.719 - 0.827               0.634
+Only stories, PeerNorm                0.569       0.513 - 0.618               0.360
+Only stories, fixed range             0.591       0.509 - 0.664               0.383
+Differences: mean (standard error)
+   stories add, PeerNorm                      AUC +0.000 (0.005)   average precision +0.008 (0.009)   no clear difference
+   stories add, fixed range                   AUC +0.001 (0.004)   average precision +0.005 (0.007)   no clear difference
+   PeerNorm minus fixed range, model 2        AUC -0.000 (0.004)   average precision +0.003 (0.007)   no clear difference
+   PeerNorm minus fixed range, only stories   AUC -0.021 (0.021)   average precision -0.023 (0.021)   no clear difference
+
+========================================================================
+The rule (logistic, AUC)
+========================================================================
+PeerNorm: the stories do NOT clearly add. The model wanted no story at all in 11 of 20 folds; median number of stories 0.
+fixed population: the stories do NOT clearly add. The model wanted no story at all in 15 of 20 folds; median number of stories 0.
+
+========================================================================
+Which stories does model 2 take most often? (share of the folds, up to 15; at least a quarter of the folds)
+========================================================================
+PeerNorm:
+     45%  URINE low -> RR rises -> HR high
+     40%  URINE low -> RR rises -> BP low
+     30%  RR rises -> BP low
+fixed population:
+     25%  URINE low -> RR rises -> RR high
+     25%  URINE low -> RR rises -> HR high
+
+========================================================================
+What does model 1 look at? (logistic on all TRAIN, effect per standard deviation, 15 largest)
+========================================================================
+   +0.20  chronic: ckd
+   +0.17  RR highest
+   +0.17  age
+   +0.16  Lactate highest
+   +0.16  chronic conditions, number
+   -0.16  Hb lowest
+   -0.15  Lactate not measured
+   -0.15  URINE highest
+   +0.14  SpO2 last
+   +0.13  icu_type: cardiac
+   -0.12  admission_reason: other
+   +0.11  Lactate lowest
+   +0.11  chronic: afib
+   -0.10  Hb last
+   +0.10  URINE not measured
+Not causes. Columns that go together share their effect. + = more injury.

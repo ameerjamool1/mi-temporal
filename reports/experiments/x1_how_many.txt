@@ -1,0 +1,204 @@
+x1 – Why so few patterns? (TRAIN only)
+Generated 2026-12-23 19:58
+Counts between 1 and 9 are shown as <10.
+
+Patients: 425 cases, 1,109 controls. B-G change one thing in A; H = everything.
+Interesting = 2+ abnormal intervals or treatments and not linked. More is NOT better: usefulness is tested in x2.
+
+========================================================================
+Arm P (PeerNorm): ALL patterns
+========================================================================
+                                       10-90     15-85     20-80     25-75     30-70
+A  as now                                 56        62        74        85       103
+      2 intervals                         22        26        38        48        63
+      3 intervals                          3         3         3         4         7
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+B  + within                              667       423       320       266       245
+      2 intervals                        231       214       213       209       195
+      3 intervals                        163       117        63        15         8
+      4 intervals                        128        50         2         0         0
+      5 intervals                        105         0         0         0         0
+C  + within + stable                   5,968     2,892     1,774     1,329     1,195
+      2 intervals                        551       564       591       627       662
+      3 intervals                        914       749       534       380       290
+      4 intervals                      1,736       941       436       196       120
+      5 intervals                      2,719       588       163        76        73
+D  + labs, GCS, AF                        61        69        89       114       152
+      2 intervals                         22        27        47        71       105
+      3 intervals                          3         3         3         4         8
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+E  + treatments                           95       105       124       147       172
+      2 intervals                         45        52        71        92       112
+      3 intervals                         11        12        12        14        19
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+F  sensitive trends                      562       579       649       719       816
+      2 intervals                        250       265       332       391       462
+      3 intervals                        172       172       175       186       212
+      4 intervals                         87        87        87        87        87
+      5 intervals                         20        20        20        20        20
+G  limit 5%                              153       183       253       333       464
+      2 intervals                         88       117       181       247       354
+      3 intervals                         28        29        35        49        72
+      4 intervals                          4         4         4         4         5
+      5 intervals                          0         0         0         0         0
+H  everything                         57,298    30,445    19,686    15,962    14,711
+      2 intervals                      2,901     3,296     3,686     3,985     4,175
+      3 intervals                     13,411    11,265     8,865     7,477     6,848
+      4 intervals                     21,410    10,760     5,454     3,532     2,936
+      5 intervals                     19,505     5,053     1,610       897       680
+
+========================================================================
+Arm P (PeerNorm): INTERESTING patterns
+========================================================================
+                                       10-90     15-85     20-80     25-75     30-70
+A  as now                                  0         0         5        12        22
+      2 intervals                          0         0         5        12        22
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+B  + within                                0         0         5        12        22
+      2 intervals                          0         0         5        12        22
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+C  + within + stable                       0         0         5        12        22
+      2 intervals                          0         0         5        12        22
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+D  + labs, GCS, AF                         0         1        14        35        64
+      2 intervals                          0         1        14        35        64
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+E  + treatments                           20        23        35        53        68
+      2 intervals                         20        23        35        53        68
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+F  sensitive trends                      144       154       197       235       281
+      2 intervals                        144       154       197       235       281
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)              80        83        88        93        99
+G  limit 5%                               26        45        89       142       227
+      2 intervals                         26        45        88       140       223
+      3 intervals                          0         0         1         2         4
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               4         5        14        14        18
+H  everything                          3,266     2,676     2,551     2,784     3,233
+      2 intervals                        679       829     1,012     1,186     1,359
+      3 intervals                      1,530     1,370     1,291     1,407     1,679
+      4 intervals                        885       444       242       191       195
+      5 intervals                        172        33         6         0         0
+      with an order (BEFORE)           1,032       756       641       584       575
+
+========================================================================
+Arm F (fixed population): ALL patterns
+========================================================================
+                                       10-90     15-85     20-80     25-75     30-70
+A  as now                                 55        63        71        92       105
+      2 intervals                         24        27        35        54        63
+      3 intervals                          3         3         3         5         9
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+B  + within                              712       476       365       289       262
+      2 intervals                        237       223       230       225       204
+      3 intervals                        189       124        89        22        16
+      4 intervals                        127        84         4         0         0
+      5 intervals                        122         3         0         0         0
+C  + within + stable                   6,500     3,611     2,132     1,461     1,306
+      2 intervals                        562       566       601       656       677
+      3 intervals                      1,009       786       616       424       365
+      4 intervals                      1,826     1,227       589       247       141
+      5 intervals                      3,058       982       276        84        73
+D  + labs, GCS, AF                        59        71        88       123       152
+      2 intervals                         24        30        46        79       104
+      3 intervals                          3         3         3         5         9
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+E  + treatments                           95       107       123       156       181
+      2 intervals                         48        55        70       100       119
+      3 intervals                         11        11        12        15        21
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+F  sensitive trends                      560       594       629       736       812
+      2 intervals                        251       279       311       406       456
+      3 intervals                        172       173       176       188       214
+      4 intervals                         87        87        87        87        87
+      5 intervals                         20        20        20        20        20
+G  limit 5%                              154       193       242       343       458
+      2 intervals                         89       127       171       255       346
+      3 intervals                         28        29        34        50        72
+      4 intervals                          4         4         4         5         7
+      5 intervals                          0         0         0         0         0
+H  everything                         69,889    34,893    22,776    17,139    16,203
+      2 intervals                      2,878     3,309     3,621     3,973     4,134
+      3 intervals                     14,001    11,966     9,921     8,037     7,516
+      4 intervals                     25,404    12,772     6,989     4,039     3,594
+      5 intervals                     27,536     6,775     2,174     1,019       888
+
+========================================================================
+Arm F (fixed population): INTERESTING patterns
+========================================================================
+                                       10-90     15-85     20-80     25-75     30-70
+A  as now                                  0         1         1        15        20
+      2 intervals                          0         1         1        15        20
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+B  + within                                0         1         1        15        20
+      2 intervals                          0         1         1        15        20
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+C  + within + stable                       0         1         1        15        20
+      2 intervals                          0         1         1        15        20
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+D  + labs, GCS, AF                         0         4        12        40        61
+      2 intervals                          0         4        12        40        61
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+E  + treatments                           21        26        33        58        73
+      2 intervals                         21        26        33        58        73
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               0         0         0         0         0
+F  sensitive trends                      147       164       179       246       269
+      2 intervals                        147       164       179       246       269
+      3 intervals                          0         0         0         0         0
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)              80        85        86        96        97
+G  limit 5%                               28        51        73       146       206
+      2 intervals                         28        51        73       145       205
+      3 intervals                          0         0         0         1         1
+      4 intervals                          0         0         0         0         0
+      5 intervals                          0         0         0         0         0
+      with an order (BEFORE)               5         6         6        13        15
+H  everything                          3,768     2,947     2,829     3,032     3,455
+      2 intervals                        678       833       981     1,172     1,318
+      3 intervals                      1,620     1,502     1,462     1,589     1,847
+      4 intervals                      1,179       567       368       269       289
+      5 intervals                        291        45        18         2         1
+      with an order (BEFORE)           1,200       821       676       617       614
+
+Check passed: set-up A gives the same number of patterns as b01.

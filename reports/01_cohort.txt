@@ -1,0 +1,102 @@
+01 – COHORT (all approved rules, 04.12.2026) – aggregate report
+Generated 2026-12-04 22:22
+Counts between 1 and 9 are shown as <10.
+
+
+========================================================================
+RULE 1 – Troponin T tests
+========================================================================
+Troponin T rows (51003):                          459,872
+  - no usable value ('___')                       304
+  - duplicates (same patient + time; kept highest) 1,271
+Clean tests:                                      458,297 | patients 115,610
+
+========================================================================
+RULE 2 – Tests inside an ICU stay (by time); real ICU units only
+========================================================================
+Tests inside any ICU stay:                        66,026 | stays 29,831
+Tests inside a real ICU unit:                     62,768 | stays 28,104 | patients 22,973
+
+========================================================================
+RULE 3 – Cases (first rise per patient)
+========================================================================
+Patients with a rise:                             2,493 (type 1 317, type 2 2,176)
+
+========================================================================
+RULE 4 – Controls
+========================================================================
+ICU stays with >= 2 tests, all normal:            3,085
+  + first two ICU tests <= 24h apart:             2,755
+  + all troponin of the admission normal:         2,562
+  + patient never a case:                         2,519
+First eligible stay per patient:                  2,436
+
+========================================================================
+RULES 5 + 6 – FLOW DIAGRAM (cases type 1 | cases type 2 | controls)
+========================================================================
+start (rules 1–4)                                  type 1:    317 | type 2:  2,176 | control:  2,436
+  - a cardiac surgery in the admission             type 1:     16 | type 2:    186 | control:     80
+  - b acute MI = principal diagnosis               type 1:     12 | type 2:    482 | control:    <10
+  - c angiography / PCI on or before t0            type 1:     30 | type 2:    173 | control:     39
+  - d troponin abnormal / rising earlier in admiss type 1:     34 | type 2:    516 | control:      0
+  - e other cardiac / aortic principal diagnosis   type 1:     23 | type 2:     94 | control:    176
+  - f cardiac chief complaint (discharge summary)  type 1:    <10 | type 2:     41 | control:     84
+  - g cardiac complaint at ED triage               type 1:    <10 | type 2:     16 | control:     28
+  - h chronic dialysis / ESRD                      type 1:    <10 | type 2:     76 | control:     17
+  - RULE 6: < 6h in the ICU before t0              type 1:     18 | type 2:     56 | control:    158
+FINAL COHORT                                       type 1:    172 | type 2:    536 | control:  1,849
+
+========================================================================
+FINAL COHORT – description
+========================================================================
+cases (all)  n=708 | age median 72 (IQR 62–82) | male 401 / 708 (56.6%) | in-hospital death 228 / 708 (32.2%)
+             hours ICU admission -> t0: median 14.6 (IQR 9.2–28.2) | hours baseline test -> t0: median 7.8 (IQR 6.3–10.5)
+  type 1     n=172 | age median 72 (IQR 63–81) | male 97 / 172 (56.4%) | in-hospital death 49 / 172 (28.5%)
+             hours ICU admission -> t0: median 17.8 (IQR 9.8–32.4) | hours baseline test -> t0: median 7.8 (IQR 6.3–12.2)
+  type 2     n=536 | age median 72 (IQR 61–82) | male 304 / 536 (56.7%) | in-hospital death 179 / 536 (33.4%)
+             hours ICU admission -> t0: median 14.1 (IQR 9.1–27.3) | hours baseline test -> t0: median 7.8 (IQR 6.3–10.4)
+controls     n=1,849 | age median 65 (IQR 53–76) | male 1,027 / 1,849 (55.5%) | in-hospital death 183 / 1,849 (9.9%)
+             hours ICU admission -> t0: median 13.6 (IQR 9.7–24.1) | hours baseline test -> t0: median 8.0 (IQR 6.3–10.2)
+
+First care unit:
+   cases:
+   Medical Intensive Care Unit (MICU)            236 / 708 (33.3%)
+   Trauma SICU (TSICU)                           133 / 708 (18.8%)
+   Medical/Surgical Intensive Care Unit (MICU/SI 133 / 708 (18.8%)
+   Surgical Intensive Care Unit (SICU)           111 / 708 (15.7%)
+   Coronary Care Unit (CCU)                      41 / 708 (5.8%)
+   Cardiac Vascular Intensive Care Unit (CVICU)  38 / 708 (5.4%)
+   Neuro Surgical Intensive Care Unit (Neuro SIC 16 / 708 (2.3%)
+   controls:
+   Surgical Intensive Care Unit (SICU)           507 / 1,849 (27.4%)
+   Medical Intensive Care Unit (MICU)            414 / 1,849 (22.4%)
+   Trauma SICU (TSICU)                           406 / 1,849 (22.0%)
+   Medical/Surgical Intensive Care Unit (MICU/SI 375 / 1,849 (20.3%)
+   Coronary Care Unit (CCU)                      51 / 1,849 (2.8%)
+   Cardiac Vascular Intensive Care Unit (CVICU)  48 / 1,849 (2.6%)
+   Neuro Surgical Intensive Care Unit (Neuro SIC 47 / 1,849 (2.5%)
+   (other / small cells)                         <10 / 1,849
+
+========================================================================
+COMPARISON WITH THE OLD COHORT (cohort_final.py: 871 cases / 2,103 controls)
+========================================================================
+cases: old 871 | new 708 | in both 563 | only old 308 | only new 145
+   why the 'only old' cases are not in the new cohort:
+   excluded: d troponin abnormal / rising earlier in admis 159 / 308 (51.6%)
+   excluded: e other cardiac / aortic principal diagnosis  68 / 308 (22.1%)
+   not a candidate in the new rules (rules 1–4)            32 / 308 (10.4%)
+   excluded: f cardiac chief complaint (discharge summary) 21 / 308 (6.8%)
+   excluded: a cardiac surgery in the admission            15 / 308 (4.9%)
+   excluded: g cardiac complaint at ED triage              13 / 308 (4.2%)
+   'only new' cases that were in the OTHER old group: <10
+controls: old 2,103 | new 1,849 | in both 1,753 | only old 350 | only new 96
+   why the 'only old' controls are not in the new cohort:
+   not a candidate in the new rules (rules 1–4)            183 / 350 (52.3%)
+   excluded: e other cardiac / aortic principal diagnosis  101 / 350 (28.9%)
+   excluded: f cardiac chief complaint (discharge summary) 26 / 350 (7.4%)
+   excluded: g cardiac complaint at ED triage              21 / 350 (6.0%)
+   excluded: a cardiac surgery in the admission            15 / 350 (4.3%)
+   (other / small cells)                                   <10 / 350
+   'only new' controls that were in the OTHER old group: 0
+
+Saved data_local/cohort.csv (2,557 rows) – NEVER share this file.
