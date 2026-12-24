@@ -1,0 +1,14 @@
+s01 – SOFA, worst values in [t0-27h, t0-3h) (TRAIN only)
+Generated 2026-12-24 10:30
+Counts between 1 and 9 are shown as <10.
+
+Patients: 425 cases, 2,224 controls. Descriptive. An organ without a measurement counts as 0.
+              measured: cases / controls    2 points or more: cases / controls
+lungs         53% / 34%                     40% / 24%
+coagulation   99% / 99%                     19% / 13%
+liver         67% / 60%                     16% / 10%
+circulation   99% / 99%                     36% / 20%
+brain         98% / 99%                     13% / 14%
+kidneys       100% / 100%                   28% / 22%
+total SOFA, cases     median 6 (quarter below 3, quarter above 8)
+total SOFA, controls  median 3 (quarter below 2, quarter above 6)

@@ -1,0 +1,131 @@
+t01 – KarmaLego with the treatments (TRAIN only)
+Generated 2026-12-24 13:14
+Counts between 1 and 9 are shown as <10.
+
+HIGH: 322 cases that rose, 1,115 controls that stayed high.  NORMAL: 103 cases, 1,109 controls. Rules fixed before the results.
+
+========================================================================
+The treatments alone: who had one begin in the window? (raw odds ratio: only window length equal)
+========================================================================
+                                HIGH: rose / stable   raw    NORMAL: rose / stayed   raw
+VASOPRESSOR started                   29.8% / 18.8%  2.13            27.2% / 14.5%  2.49
+VASOPRESSOR dose up                   29.2% / 18.0%  1.80            31.1% / 14.1%  2.62
+VASOPRESSOR dose down                 28.0% / 22.5%  1.30            28.2% / 16.6%  1.91
+VENTILATION started                   28.9% / 18.4%  2.21            31.1% / 15.6%  3.30
+SEDATION started                      32.6% / 21.4%  2.10            31.1% / 21.0%  2.19
+RATE-CONTROL DRUG started             12.7% / 10.9%  1.17            18.4% / 13.8%  1.38
+FLUID BOLUS                           32.3% / 26.1%  1.41            38.8% / 25.7%  1.83
+TRANSFUSION                           17.4% / 10.3%  1.75             15.5% / 8.1%  2.14
+
+========================================================================
+The search: stories with at least one treatment and one measurement
+========================================================================
+PeerNorm, range 33-67: 817 stories looked at (5% of the cases of the first half); strong in any version: 28
+fixed population, range 33-67: 798 stories looked at (5% of the cases of the first half); strong in any version: 34
+Checked: 62; findings (severity and onset hold): 43. Onset has too few patients in 11, does not hold in 3; severity does not hold in 5.
+
+========================================================================
+THE FINDINGS WITH TREATMENTS: 43
+========================================================================
+equal = severity and SOFA equal;  +treat = also the treatments of the story (this one decides);  p belongs to +treat
+                 HIGH: rose / stable  equal  +treat       p    NORMAL: rose / stayed   raw   BOTH +treat       p
+HOLDS      P             5.6% / 1.0%   4.13    4.07  0.0005              9.7% / 1.4%  6.62          4.14  0.0000
+               HR rises -> HR high -> VASOPRESSOR dose up   [range 25-75, order matters]
+HOLDS      P             6.8% / 1.5%   3.33    3.51  0.0005               <10 / 1.4%    >1          3.03  0.0003
+               BP rises -> FLUID BOLUS -> VASOPRESSOR dose up   [range 33-67, order not shown]
+HOLDS      F             6.8% / 1.5%   3.33    3.51  0.0005               <10 / 1.4%    >1          3.03  0.0003
+               BP rises -> FLUID BOLUS -> VASOPRESSOR dose up   [range 33-67, order not shown]
+HOLDS      F             7.5% / 1.6%   3.20    3.37  0.0005               <10 / 2.7%    >1          1.97  0.0112
+               BP falls -> FLUID BOLUS -> VASOPRESSOR dose up   [range 10-90, order not shown]
+HOLDS      P            12.1% / 4.9%   2.07    2.38  0.0007             18.4% / 6.2%  3.06          2.38  0.0000
+               HR rises -> FLUID BOLUS   [range 10-90, order not shown]
+HOLDS      F            12.1% / 4.9%   2.07    2.38  0.0007             18.4% / 6.2%  3.06          2.38  0.0000
+               HR rises -> FLUID BOLUS   [range 10-90, order not shown]
+HOLDS      F             5.6% / 1.4%   2.87    3.51  0.0007               <10 / 1.8%    >1          3.47  0.0000
+               SPO2 low -> VASOPRESSOR dose down   [range 15-85, order matters]
+HOLDS      P             4.3% / 0.9%   3.43    4.14  0.0009               <10 / 1.2%    >1          3.99  0.0000
+               RR high -> SPO2 rises -> VASOPRESSOR dose down   [range 33-67, order matters]
+HOLDS      P             9.9% / 3.9%   2.20    2.45  0.0009             10.7% / 4.4%  2.41          2.26  0.0003
+               BP falls -> BP rises -> FLUID BOLUS   [range 33-67, order matters]
+HOLDS      F             9.9% / 3.9%   2.20    2.45  0.0009             10.7% / 4.4%  2.41          2.26  0.0003
+               BP falls -> BP rises -> FLUID BOLUS   [range 33-67, order matters]
+HOLDS      P             6.5% / 2.1%   2.38    3.09  0.0010               <10 / 1.7%    >1          3.08  0.0001
+               BP rises -> FLUID BOLUS -> VASOPRESSOR dose down   [range 33-67, order not shown]
+HOLDS      F             6.5% / 2.1%   2.38    3.09  0.0010               <10 / 1.7%    >1          3.08  0.0001
+               BP rises -> FLUID BOLUS -> VASOPRESSOR dose down   [range 33-67, order not shown]
+HOLDS      P             5.9% / 1.2%   3.25    3.19  0.0020               <10 / 1.5%    >1          2.70  0.0008
+               RR high -> SPO2 rises -> VASOPRESSOR dose up   [range 33-67, order not shown]
+HOLDS      P            11.5% / 3.2%   2.28    2.31  0.0022             14.6% / 4.3%  3.47          2.01  0.0018
+               HR high -> VASOPRESSOR dose up   [range 20-80, order matters]
+HOLDS      F             5.9% / 0.9%   3.48    3.39  0.0024               <10 / 1.2%    >1          2.73  0.0017
+               HR high -> BP falls -> VASOPRESSOR dose up   [range 15-85, order matters]
+HOLDS      F             5.6% / 1.0%   3.83    3.13  0.0037               <10 / 1.2%    >1          2.23  0.0106
+               RR high -> VASOPRESSOR started   [range 15-85, order not shown]
+HOLDS      F             5.6% / 1.2%   3.04    2.96  0.0037               <10 / 1.4%    >1          2.91  0.0004
+               RR high -> SPO2 rises -> VASOPRESSOR dose up   [range 33-67, order not shown]
+HOLDS      F             6.5% / 1.3%   3.30    2.79  0.0038               <10 / 2.3%    >1          2.26  0.0032
+               RR high -> VENTILATION started   [range 33-67, order not shown]
+HOLDS      P             8.4% / 2.0%   2.48    2.44  0.0042               <10 / 2.7%    >1          1.82  0.0152
+               HR high -> BP falls -> VASOPRESSOR dose up   [range 33-67, order not shown]
+HOLDS      P             6.8% / 1.8%   2.99    2.52  0.0051               <10 / 2.0%    >1          2.15  0.0043
+               RR falls -> VENTILATION started   [range 10-90, order matters]
+HOLDS      F             6.8% / 1.8%   2.99    2.52  0.0051               <10 / 2.0%    >1          2.15  0.0043
+               RR falls -> VENTILATION started   [range 10-90, order matters]
+HOLDS      F             4.3% / 1.3%   2.85    2.95  0.0054              9.7% / 2.3%  4.03          2.98  0.0002
+               RR rises -> BP low -> FLUID BOLUS   [range 40-60, order matters]
+HOLDS      F             5.6% / 1.2%   3.51    2.81  0.0070               <10 / 1.5%    >1          2.59  0.0023
+               VASOPRESSOR started + VASOPRESSOR dose up -> URINE low   [range 33-67, order matters]
+HOLDS      F             6.8% / 2.1%   2.87    2.39  0.0070               <10 / 2.2%    >1          2.17  0.0044
+               VASOPRESSOR started -> HR falls   [range 33-67, order matters]
+HOLDS      P             6.8% / 2.1%   2.87    2.39  0.0070               <10 / 2.2%    >1          2.17  0.0044
+               VASOPRESSOR started -> HR falls   [range 10-90, order matters]
+HOLDS      F             6.5% / 2.3%   2.83    2.45  0.0090               <10 / 2.2%    >1          2.45  0.0021
+               RR rises -> TRANSFUSION   [range 10-90, order not shown]
+HOLDS      P              4.3% / <10      -       -  0.0096               <10 / 1.7%    >1          2.65  0.0029
+               VASOPRESSOR started + VASOPRESSOR dose up -> URINE low   [range 33-67, order matters]
+TOGETHER   F             7.8% / 2.2%   2.20    2.15  0.0111             10.7% / 2.5%  4.53          2.10  0.0028
+               HR high -> VASOPRESSOR dose up   [range 10-90, order not shown, would hold without '+treat']
+TOGETHER   P             6.2% / 1.6%   2.97    2.38  0.0114             10.7% / 2.5%  5.00          2.68  0.0004
+               SPO2 low -> VASOPRESSOR started   [range 33-67, order matters, would hold without '+treat']
+TOGETHER   P              4.3% / <10      -       -  0.0161               <10 / 1.1%    >1          3.01  0.0019
+               VASOPRESSOR started + VASOPRESSOR dose up -> BP falls   [range 33-67, order matters, would hold without '+treat']
+TOGETHER   F              4.3% / <10      -       -  0.0161               <10 / 1.1%    >1          3.01  0.0019
+               VASOPRESSOR started + VASOPRESSOR dose up -> BP falls   [range 33-67, order matters, would hold without '+treat']
+TOGETHER   F             4.3% / 1.2%   2.19    2.43  0.0198               <10 / 1.3%    >1          2.42  0.0050
+               HR high -> VASOPRESSOR dose up -> VASOPRESSOR dose down   [range 10-90, order not shown]
+TOGETHER   F             5.6% / 2.3%   1.68    2.05  0.0221              9.7% / 2.0%  4.74          2.37  0.0015
+               SPO2 falls -> SPO2 rises -> VASOPRESSOR dose down   [range 10-90, order not shown]
+TOGETHER   P             5.9% / 2.2%   1.97    2.03  0.0225               <10 / 2.3%    >1          2.06  0.0056
+               FLUID BOLUS -> BP rises -> FLUID BOLUS   [range 33-67, order matters]
+TOGETHER   F             5.9% / 2.2%   1.97    2.03  0.0225               <10 / 2.3%    >1          2.06  0.0056
+               FLUID BOLUS -> BP rises -> FLUID BOLUS   [range 33-67, order matters]
+TOGETHER   P             5.0% / 1.4%   2.17    2.22  0.0249             11.7% / 2.9%  4.04          2.50  0.0009
+               URINE low -> BP falls -> FLUID BOLUS   [range 33-67, order matters]
+TOGETHER   P             5.6% / 2.3%   1.88    1.95  0.0300               <10 / 2.0%    >1          2.06  0.0066
+               BP falls -> HR rises -> FLUID BOLUS   [range 10-90, order not shown]
+TOGETHER   F             5.6% / 2.3%   1.88    1.95  0.0300               <10 / 2.0%    >1          2.06  0.0066
+               BP falls -> HR rises -> FLUID BOLUS   [range 10-90, order not shown]
+TOGETHER   F             5.6% / 1.6%   2.51    2.00  0.0366             10.7% / 2.4%  5.10          2.36  0.0021
+               SPO2 low -> VASOPRESSOR started   [range 33-67, order matters, would hold without '+treat']
+TOGETHER   F             4.7% / 1.4%   2.40    1.93  0.0569             10.7% / 1.7%  7.03          2.40  0.0029
+               SPO2 low -> VENTILATION started   [range 33-67, order not shown]
+TOGETHER   P             9.9% / 4.7%   1.57    1.52  0.0776             17.5% / 3.6%  5.06          1.97  0.0025
+               SPO2 low -> VASOPRESSOR dose up   [range 33-67, order not shown]
+FALLS      F            15.2% / 7.5%   1.60    1.48  0.0629             13.6% / 7.2%  2.68          1.56  0.0205
+               SEDATION started -> BP low   [range 33-67, order matters]
+FALLS      F             5.9% / 1.7%   2.23    1.75  0.0684               <10 / 2.0%    >1          1.87  0.0205
+               SPO2 falls -> VASOPRESSOR started   [range 10-90, order not shown]
+Summary: HOLDS 27, TOGETHER 14, FALLS 2. Different stories that hold: 18.
+
+========================================================================
+Why does the oxygen rise? (from 2 hours before the rise to its first hour)
+========================================================================
+                                               patients  ventilation  FiO2 raised  one of the   ventilated
+                                                             started   10+ points         two      already
+the leading story, troponin rose                     31          32%          <10         42%          32%
+the leading story, troponin did not rise             40          <10          <10         <10          <10
+every rise of oxygen, troponin rose                 171          24%          12%         33%          22%
+every rise of oxygen, troponin did not rise         690           9%           8%         16%          13%
+FiO2 is charted only every few hours and mostly on a ventilator; oxygen by mask or nose is not seen here. So these are lower limits.
+
+A treatment is a decision of a doctor: these stories describe what happened, they do not say that a drug helps or harms.

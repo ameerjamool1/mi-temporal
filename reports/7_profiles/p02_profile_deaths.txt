@@ -1,0 +1,36 @@
+p02 – The profiles, the start and the deaths (TRAIN only)
+Generated 2026-12-24 13:14
+Counts between 1 and 9 are shown as <10.
+
+
+========================================================================
+PeerNorm (arm P)
+========================================================================
+                                      1 slow    2 fast         3
+injured patients                         203       156        66
+share of the injured                     48%       37%       16%
+started with a high troponin             75%       75%       79%
+SOFA, median                               5         7         4
+died in hospital                         28%       44%       <10
+injured among all, started high          20%       26%       24%   (all 22%; p = 0.026)
+injured among all, started normal         8%       12%        6%   (all 8%; p = 0.016)
+death, fast against slow, nothing made equal         odds ratio 2.03, p = 0.0016
+death, fast against slow, age made equal             odds ratio 2.02, p = 0.0018
+death, fast against slow, age and SOFA made equal    odds ratio 1.77, p = 0.0296
+More deaths in FAST also among equally sick patients: YES
+
+========================================================================
+fixed population (arm F)
+========================================================================
+                                      1 slow    2 fast         3
+injured patients                         199       175        51
+share of the injured                     47%       41%       12%
+started with a high troponin             72%       80%       76%
+SOFA, median                               4         7         3
+died in hospital                         27%       44%       <10
+injured among all, started high          19%       28%       22%   (all 22%; p = 0.0013)
+injured among all, started normal         8%       12%        5%   (all 8%; p = 0.015)
+death, fast against slow, nothing made equal         odds ratio 2.22, p = 0.0004
+death, fast against slow, age made equal             odds ratio 2.29, p = 0.0002
+death, fast against slow, age and SOFA made equal    odds ratio 1.72, p = 0.0326
+More deaths in FAST also among equally sick patients: YES

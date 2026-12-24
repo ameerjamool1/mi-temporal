@@ -1,56 +1,61 @@
 # mi_temporal
 
-Temporal Phenotyping of Acute Myocardial Injury in Critically Ill Patients (MIMIC-IV 3.1).
+**Temporal Phenotyping of Acute Myocardial Injury in Critically Ill Patients** (MIMIC-IV 3.1).
+Ameer Jamool, Elias Kanboura. Advisor: Prof. Yuval Shahar, Ben-Gurion University.
 
-**Analysis window:** [max(ICU admission, t0−15h), t0−3h). t0 = blood draw of the defining troponin test.
+What happens to the vital signs in the 12 hours **before** the troponin of an ICU patient rises, and can the order of the
+events tell apart who will have an injury?
+
+## Data and definitions
+- **4,415 patients:** 708 whose troponin rises (172 from a normal value, 536 from a high one) and 3,707 whose troponin does not
+  (1,849 stay normal, 1,858 stay high and stable).
+- **TRAIN 2,649** (425 injured) / **TEST 1,766**. Everything below is TRAIN. TEST has not been opened.
+- **Window:** [max(ICU admission, t0−15 h), t0−3 h). t0 = blood draw of the troponin test that shows the rise.
+- **Six measures:** blood pressure, heart rate, respiratory rate, oxygen saturation, urine, temperature. Each becomes intervals of
+  four states: low, high, rises, falls.
+- **Two definitions of "expected" (thirds, 33–67%):** a fixed range for everybody, and **PeerNorm**, a range from the 30 most
+  similar control patients.
+- Patients are always compared with patients who **started the same way** (normal or high troponin).
+
+## Results (TRAIN)
+| | |
+|---|---|
+| **Patterns (KarmaLego)** | 15 stories hold with severity and SOFA made equal; 3 of them with both ranges: heart rate rises → oxygen rises → blood pressure low; respiratory rate rises → blood pressure falls → blood pressure low; respiratory rate rises → blood pressure low |
+| **Prediction** | AUC 0.72 over all patients, 0.66 between patients with the same start. The patterns explain, but do not add to the prediction |
+| **Profiles of the injured** | three groups on a continuum, not separate types: calm 47%, strained 41%, changes in urine 12%. Strained against calm: 44% / 27% died, odds ratio 1.72 with age and SOFA made equal (p = 0.033) |
+| **With treatments** | 18 stories, as a second layer. In many patients the oxygen rises after a treatment (ventilation or more oxygen) |
+
+These are associations, not causes. The patterns were chosen in TRAIN, so the numbers are a little too good until TEST.
 
 ## Setup (once)
-1. **Access to the data.** Everyone who runs this needs their OWN approved PhysioNet account for MIMIC-IV 3.1 (and MIMIC-IV-ED,
-   MIMIC-IV-Note where the cohort uses them) and their own download. Patient data are never passed from one of us to the other.
-2. Open this folder as a PyCharm project, with a Python 3.10+ interpreter.
-3. `pip install -r requirements.txt`
-4. Copy `config.example.yaml` to `config.yaml` and write your own folders in it. `config.yaml` is never uploaded.
+1. Everyone needs their **own** approved PhysioNet account and download: MIMIC-IV 3.1 (hosp, icu), MIMIC-IV-ED 2.2,
+   MIMIC-IV-Note 2.2 (discharge). Patient data are never passed from one of us to the other.
+2. Python 3.10 or later: `pip install -r requirements.txt`
+3. Copy `config.example.yaml` to `config.yaml` and write your own folders in it.
 
-## Working together
-- Pull before you start. Work in a branch of your own, and merge through a pull request that the other one has read.
-- Before every push run `python prepare_github.py`. Push only after `ALL CLEAR`.
-- The cohort and the TRAIN / TEST split are fixed by the code (seed 2026): both of us must get 708 cases / 1,849 controls.
-- **Nobody opens the TEST patients** before we decide to, together, once.
+## Running
+| | |
+|---|---|
+| `python run_all.py --from-mimic` | the first time: everything, from MIMIC-IV (long) |
+| `python run_all.py` | again, from the data already extracted (minutes) |
 
-## Running (from the project folder, in order)
-| # | command | makes |
-|---|---|---|
-| 1 | `python scripts/01_build_cohort.py` | cohort (708 cases / 1,849 controls) |
-| 2 | `python scripts/03b_windows_eda/e00_split.py` | TRAIN / TEST split – LOCKED |
-| 3 | `python scripts/03b_windows_eda/w02_extract_window.py` | raw measurements and treatments, 36 h before t0 |
-| 4 | `python scripts/03b_windows_eda/q01_clean.py` | clean measurements and treatments |
-| 5 | `python scripts/x_peer_reference/x05_similarity_features.py --cohort data_local/cohort.csv` | patient features known before the window |
-| 6 | `python scripts/x_peer_reference/x10_build_peer_groups.py` | peer group of every TRAIN patient |
-| 7 | `python scripts/c_variables/v01_candidates.py` | raw data of the new variables and treatments (reads MIMIC, once) |
-| 8 | `python scripts/03b_windows_eda/q02_clean_new.py` | clean DBP, rhythm, urine, sedation, ventilation, dose changes |
-| 9 | `python scripts/a_abstraction/a00_ranges.py` | ranges (thirds): PeerNorm (P) and fixed (F) |
-| 10 | `python scripts/a_abstraction/a01_states.py` | states BELOW / WITHIN / ABOVE |
-| 11 | `python scripts/a_abstraction/a02_trends.py` | trends INC / STABLE / DEC |
-| 12 | `python scripts/a_abstraction/a03_intervals_report.py` | interval tables of the six concepts (BP joined), treatments apart |
-| 13 | `python scripts/b_karmalego/b01_karmalego.py` | KarmaLego patterns and stories, by who started first |
-| 14 | `python scripts/b_karmalego/b02_stories.py` | which stories hold: second half of the patients, severity, onset, order |
-| 15 | `python scripts/c_model/m01_model.py` | prediction: everything simple, without and with the stories |
-| 16 | `python scripts/c_model/m02_ladder.py` | the same from models that know less |
-| 17 | `python scripts/d_phenotypes/p01_phenotypes.py` | profiles of the injured patients |
+Self-tests on invented data run first. It stops at the first error and names the file.
 
-`python scripts/run_peers.py` runs steps 5-6 (only if the window start or the cohort changes).
-`python scripts/run_all.py` runs steps 8-14 in order: self-tests first, stops at the first error and names the file.
-The window, the lists of variables, limits, gaps and the range are in one place: `scripts/a_abstraction/a_common.py`.
+| Folder in `scripts/` | what it does |
+|---|---|
+| `1_cohort` | who is in the study; TRAIN / TEST split (locked, seed 2026) |
+| `2_data` | measurements, treatments, laboratory tests, SOFA; cleaning |
+| `3_peernorm` | the 30 similar patients of everyone. `n01` tests PeerNorm itself (run alone) |
+| `4_abstraction` | numbers → states → intervals. All settings are in `a_common.py` |
+| `5_karmalego` | `b01` finds the patterns, `b02` which are real, `s03` which belong to the rise of the troponin |
+| `6_model` | `m05` is the final model; `m01`, `m03`, `m04` are used by it |
+| `7_profiles` | the profiles of the injured patients and their deaths |
+| `8_treatments` | patterns with vasopressors, fluids, transfusion, ventilation, sedation |
 
-Descriptive, not needed by later steps: `e01_table1.py`, `e02_figures.py` (still on the old window
-[t0−6h, t0) – to be updated), `w03_variable_scan.py`, `a04_look.py` (one patient).
-Used by other scripts, not run directly: `x01_peer_reference.py`, `x07_similarity_score.py`, `a_common.py`.
+`rules/` literature thresholds and the 7 stories of the first search · `src/` shared code · `reports/` results, aggregate only ·
+`data_local/` patient data, never shared
 
-## Folders
-`src/` shared code · `scripts/` pipeline · `rules/` literature thresholds · `reports/`, `figures/` aggregate output ·
-`data_local/` patient data · `archive/` old experiments (x1-x5 led to the present definitions), kept for the record, not run
-
-## Privacy rule
-Patient-level data stays in `data_local/` and never leaves the computer.
-Only files from `reports/` (aggregate; counts < 10 are hidden) are shared.
-The TEST split is not used until the final evaluation.
+## Privacy
+- Patient data stay in `data_local/` and never leave the computer. Counts below 10 are hidden in every report.
+- Before **every** push: `python prepare_github.py`. Push only after `ALL CLEAR`. The repository is private.
+- Nobody opens TEST before we all decide to, once.

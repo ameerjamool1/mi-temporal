@@ -3,7 +3,7 @@ Prepares this project for GitHub and checks that nothing sensitive would be uplo
 Run from PyCharm before the first upload and before every later push.
 
 1  writes .gitignore: EVERYTHING is blocked, and only this is allowed: README, requirements, config.example.yaml, this
-   file, scripts/ and src/ (.py), rules/rules.csv, reports/ (.txt only, aggregate numbers).
+   file, run_all.py, scripts/ and src/ (.py), rules/ (2 lists without patients), reports/ (.txt only, aggregate numbers).
    data_local/, config.yaml, archive/, figures/ and any new folder stay on this computer.
 2  writes config.example.yaml: config.yaml without the private folder names.
 3  looks inside every file that would be uploaded for patient numbers, hospital dates, passwords and private paths, and
@@ -22,6 +22,7 @@ IGNORE = """# Everything is blocked. Only what is listed below may be uploaded.
 !/requirements.txt
 !/config.example.yaml
 !/prepare_github.py
+!/run_all.py
 !/scripts/
 !/src/
 !/rules/
@@ -34,6 +35,7 @@ IGNORE = """# Everything is blocked. Only what is listed below may be uploaded.
 !/src/**/*.py
 /rules/*
 !/rules/rules.csv
+!/rules/first_findings.csv
 /reports/**
 !/reports/**/
 !/reports/**/*.txt
@@ -58,7 +60,7 @@ def allowed(p):
     s = p.relative_to(ROOT).as_posix()
     if "__pycache__" in s or any(q.startswith("_old") for q in p.parts):
         return False
-    return (s in (".gitignore", "README.md", "requirements.txt", "config.example.yaml", "prepare_github.py", "rules/rules.csv")
+    return (s in (".gitignore", "README.md", "requirements.txt", "config.example.yaml", "prepare_github.py", "run_all.py", "rules/rules.csv", "rules/first_findings.csv")
             or (s.startswith(("scripts/", "src/")) and s.endswith(".py")) or (s.startswith("reports/") and s.endswith(".txt")))
 
 

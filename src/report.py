@@ -42,5 +42,6 @@ class Report:
             self.line(f"   {'(other / small cells)':<{label_width}} {self.pct(rest, total)}")
 
     def save(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
         print(f"\nReport saved to {self.path}  (share ONLY files from reports/)")

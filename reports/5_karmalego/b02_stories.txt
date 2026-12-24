@@ -1,0 +1,71 @@
+b02 – Which stories hold? (TRAIN only)
+Generated 2026-12-24 13:12
+Counts between 1 and 9 are shown as <10.
+
+Patients: 425 cases, 2,224 controls. Rules fixed before the results (head of the script).
+
+========================================================================
+What is made equal: cases / controls
+========================================================================
+ventilation            49.6% / 32.3%
+sedation               49.4% / 32.8%
+vasopressor            41.6% / 25.2%
+lactate                median 2.1 / 2.0
+lactate measured       84.0% / 70.7%
+kidney disease         26.4% / 21.8%
+age                    median 72.0 / 70.0
+hours in the ICU       median 14.7 / 12.7
+
+========================================================================
+PART A: stories in the three versions
+========================================================================
+everything                       arm P: REAL per range 33-67: 19  10-90: 2  15-85: 5  20-80: 8  25-75: 7  30-70: 6  40-60: 15 | different STRONG stories: 3
+everything                       arm F: REAL per range 33-67: 21  10-90: 3  15-85: 4  20-80: 7  25-75: 9  30-70: 20  40-60: 25 | different STRONG stories: 8
+without urine                    arm P: REAL per range 33-67: 14  10-90: 0  15-85: 4  20-80: 6  25-75: 1  30-70: 3  40-60: 16 | different STRONG stories: 2
+without urine                    arm F: REAL per range 33-67: 19  10-90: 0  15-85: 2  20-80: 4  25-75: 9  30-70: 17  40-60: 17 | different STRONG stories: 6
+without chronic kidney disease   arm P: REAL per range 33-67: 7  10-90: 2  15-85: 5  20-80: 4  25-75: 2  30-70: 5  40-60: 8 | different STRONG stories: 4
+without chronic kidney disease   arm F: REAL per range 33-67: 18  10-90: 2  15-85: 2  20-80: 3  25-75: 5  30-70: 15  40-60: 21 | different STRONG stories: 6
+no urine, arm P: strong 2, of them new (not strong in 'all') 1
+no urine, arm F: strong 6, of them new (not strong in 'all') 3
+no CKD, arm P: urine stories strong before 2, still strong 0, new 0
+no CKD, arm F: urine stories strong before 5, still strong 1, new 1
+
+========================================================================
+PART B: every strong story against the questions
+========================================================================
+odds: raw / severity made equal / onset seen / this order against other orders. In: versions of part A where it is strong.
+All numbers here are from all TRAIN patients, also for stories found only in the version without kidney disease.
+
+--- FINDINGS (severity and onset hold): 17
+arm   cases  controls   raw  sever.  onset  order   severity onset order  reverse: cases / controls  range  story
+F      7.3%      1.8%   3.8     3.3    3.7    2.4   yes      yes   yes    3.1% / 1.8%                33-67  HR rises -> SPO2 rises -> BP low   [in: all, no urine, no CKD]   (finding in both arms)
+P      6.1%      1.7%   3.6     3.5    3.2    2.5   yes      yes   yes    3.3% / 1.9%                33-67  HR rises -> SPO2 rises -> BP low   [in: no CKD]   (finding in both arms)
+P     22.1%     11.9%   2.0     1.9    1.8    1.6   yes      yes   yes    24.2% / 15.6%              33-67  RR rises -> BP low   [in: no CKD]   (finding in both arms)
+F     14.8%      6.3%   2.5     2.1    2.4    1.8   yes      yes   yes    4.9% / 2.5%                33-67  HR rises -> BP falls -> BP low   [in: all, no urine]
+F     20.7%     10.9%   2.0     1.9    1.8    1.5   yes      yes   yes    24.2% / 15.2%              33-67  RR rises -> BP low   [in: no CKD]   (finding in both arms)
+F      8.7%      2.6%   3.3     2.7    2.4    1.9   yes      yes   yes    3.5% / 2.2%                33-67  URINE low -> HR rises -> HR high   [in: all]
+F     12.5%      5.1%   2.5     2.2    2.5    1.8   yes      yes   yes    7.1% / 3.7%                33-67  RR rises -> BP falls -> BP low   [in: no CKD]   (finding in both arms)
+F      6.8%      1.8%   3.3     2.9    2.8    1.9   yes      yes   yes    2.8% / 2.0%                33-67  URINE low -> HR rises -> RR rises   [in: no CKD]
+P     12.5%      5.5%   2.3     2.1    2.4    1.8   yes      yes   yes    6.1% / 3.6%                33-67  RR rises -> BP falls -> BP low   [in: all, no urine, no CKD]   (finding in both arms)
+F     14.1%      6.5%   2.2     1.9    1.8    1.6   yes      yes   yes    11.8% / 6.3%               33-67  TEMP low -> HR high   [in: all, no urine]
+P      6.6%      2.3%   3.0     2.6    3.2    2.7   yes      yes   yes    5.2% / 3.6%                33-67  URINE low -> HR rises -> BP rises   [in: all]
+F     13.9%      6.1%   2.2     1.8    1.8    1.5   yes      yes   yes    20.7% / 15.2%              33-67  URINE low -> HR high   [in: all]   (finding in both arms)
+F      5.6%      1.9%   2.7     2.5    3.1    1.9   yes      yes   yes    4.0% / 2.8%                33-67  BP rises -> HR falls -> TEMP low   [in: no urine]
+P      9.4%      4.0%   2.5     2.0    2.7    1.7   yes      yes   yes    14.8% / 10.2%              25-75  URINE low -> HR high   [in: all]   (finding in both arms)
+P     17.9%     10.0%   1.9     1.7    1.7    1.4   yes      yes   yes    25.9% / 18.6%              40-60  BP low -> HR high   [in: no urine]
+P     15.5%      7.8%   2.2     2.0    2.1    1.4   yes      yes   no     12.5% / 8.2%               20-80  HR rises -> BP low   [in: no CKD]
+F      6.1%      2.4%   2.4     2.3    2.7    1.5   yes      yes   no     6.1% / 2.4%                33-67  RR rises -> BP low -> RR rises   [in: no CKD]
+
+--- severity holds, onset: too few patients to answer: 3
+arm   cases  controls   raw  sever.  onset  order   severity onset order  reverse: cases / controls  range  story
+F      6.6%      1.3%   4.5     4.4      -    2.6   yes      few   yes    4.5% / 3.0%                33-67  URINE low -> RR rises -> HR high   [in: all, no CKD]
+F      7.5%      2.6%   2.9     2.7      -    2.2   yes      few   yes    3.8% / 1.7%                33-67  TEMP low -> HR falls -> BP low   [in: no urine]
+F      5.4%      1.8%   2.8     2.5      -    1.7   yes      few   no     2.4% / 1.7%                33-67  TEMP low -> BP low -> HR falls   [in: no urine]
+
+--- DID NOT SURVIVE: 2
+arm   cases  controls   raw  sever.  onset  order   severity onset order  reverse: cases / controls  range  story
+F      8.0%      2.3%   2.8     2.6    1.7    1.6   yes      no    no     7.8% / 4.3%                33-67  URINE low -> RR rises -> BP low   [in: all]
+F     12.5%      5.6%   2.2     1.5    2.2    1.1   no       yes   no     7.1% / 2.7%                20-80  HR high -> URINE low   [in: all]
+
+Summary: 22 strong stories checked, 17 findings, in 11 different stories the order matters too, 4 are findings in both arms.
+'high' / 'low' = above / below what is expected, not necessarily abnormal. The final proof is the TEST set.

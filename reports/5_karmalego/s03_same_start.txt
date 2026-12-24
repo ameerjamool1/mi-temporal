@@ -1,0 +1,64 @@
+s03 – Do the stories belong to the RISE of the troponin? (TRAIN only)
+Generated 2026-12-24 13:12
+Counts between 1 and 9 are shown as <10.
+
+HIGH: 322 cases that rose, 1,115 controls that stayed high.  NORMAL: 103 cases, 1,109 controls.
+Rule fixed before the results (head of the script). Odds ratios: raw = only window length equal; equal = also severity and SOFA.
+
+========================================================================
+THE FINDINGS OF THE FIRST SEARCH against controls with the same start: 7
+========================================================================
+                 HIGH: rose / stable   raw  equal       p  +trop    NORMAL: rose / stayed   raw   BOTH equal       p first
+HOLDS      F             7.8% / 1.5%  4.68   4.11  0.0000   4.20               <10 / 2.1%    >1         3.19  0.0000   3.0
+               HR rises -> SPO2 rises -> BP low   [range 33-67, found again by the new search]
+HOLDS      P            11.5% / 5.0%  2.32   2.27  0.0003   2.37               <10 / 4.7%    >1         1.91  0.0008   2.3
+               BP falls -> BP rises -> TEMP high   [range 33-67, not found again by the new search]
+HOLDS      F           23.6% / 14.6%  1.69   1.79  0.0004   1.79            20.4% / 11.1%  1.89         1.69  0.0002   2.1
+               BP low -> RR rises   [range 25-75, not found again by the new search]
+HOLDS      F             6.8% / 1.6%  3.92   2.94  0.0008   3.03               <10 / 1.7%    >1         2.73  0.0002   2.8
+               HR rises -> SPO2 rises -> URINE low   [range 33-67, not found again by the new search]
+HOLDS      P           19.6% / 11.7%  1.70   1.70  0.0018   1.71            30.1% / 12.1%  2.87         1.90  0.0000   2.0
+               RR rises -> BP low   [range 33-67, found again by the new search]
+HOLDS      F             6.5% / 3.0%  2.04   2.27  0.0034   2.30               <10 / 1.7%    >1         2.09  0.0027   3.0
+               RR high -> HR rises -> RR rises   [range 33-67, not found again by the new search]
+TOGETHER   P             7.5% / 4.0%  1.75   1.74  0.0246   1.69             10.7% / 3.3%  3.31         1.96  0.0019   2.4
+               RR falls -> BP falls -> BP low   [range 20-80, not found again by the new search]
+Summary: HOLDS 6, TOGETHER 1, FALLS 0.
+
+========================================================================
+FINDINGS OF THE SEARCH in the whole cohort: 15
+========================================================================
+                 HIGH: rose / stable   raw  equal       p  +trop    NORMAL: rose / stayed   raw   BOTH equal       p
+HOLDS      F            14.3% / 5.3%  2.65   2.47  0.0000   2.52             16.5% / 7.4%  2.12         2.14  0.0000
+               HR rises -> BP falls -> BP low   [range 33-67, order matters]
+HOLDS      P            14.3% / 6.0%  2.34   2.31  0.0001   2.33             19.4% / 9.6%  1.97         2.04  0.0000
+               HR rises -> BP low   [range 20-80, order not shown]
+HOLDS      F            12.1% / 4.8%  2.49   2.36  0.0002   2.41             13.6% / 5.4%  2.44         2.18  0.0000
+               RR rises -> BP falls -> BP low   [range 33-67, order matters]
+HOLDS      P             5.9% / 1.3%  4.17   3.81  0.0002   3.78               <10 / 2.1%    >1         3.34  0.0000
+               HR rises -> SPO2 rises -> BP low   [range 33-67, order matters]
+HOLDS      F           19.3% / 10.9%  1.82   1.88  0.0003   1.90            25.2% / 10.9%  2.52         1.91  0.0000
+               RR rises -> BP low   [range 33-67, order matters]
+HOLDS      F             6.8% / 2.1%  3.06   3.00  0.0004   3.19               <10 / 2.7%    >1         2.27  0.0013
+               RR rises -> BP low -> RR rises   [range 33-67, order not shown]
+HOLDS      F             5.9% / 1.7%  3.16   3.03  0.0009   3.03               <10 / 2.2%    >1         2.51  0.0008
+               BP rises -> HR falls -> TEMP low   [range 33-67, order matters]
+HOLDS      P            11.5% / 5.0%  2.19   2.10  0.0010   2.11             15.5% / 6.0%  2.61         2.10  0.0001
+               RR rises -> BP falls -> BP low   [range 33-67, order matters]
+HOLDS      P             5.3% / 1.4%  3.11   2.92  0.0022   2.97             10.7% / 3.2%  2.98         2.60  0.0002
+               URINE low -> HR rises -> BP rises   [range 33-67, order matters]
+HOLDS      F             7.1% / 2.3%  2.72   2.41  0.0031   2.43             13.6% / 2.9%  4.42         2.94  0.0000
+               URINE low -> HR rises -> HR high   [range 33-67, order matters]
+HOLDS      F             5.6% / 2.0%  2.46   2.42  0.0051   2.46             10.7% / 1.7%  5.86         3.09  0.0000
+               URINE low -> HR rises -> RR rises   [range 33-67, order matters]
+HOLDS      F            13.4% / 6.8%  1.98   1.75  0.0052   1.78             16.5% / 6.2%  2.83         1.95  0.0001
+               TEMP low -> HR high   [range 33-67, order matters]
+TOGETHER   P            15.2% / 8.6%  1.69   1.53  0.0189   1.52            26.2% / 11.5%  2.43         1.65  0.0011
+               BP low -> HR high   [range 40-60, order matters]
+TOGETHER   F            12.1% / 6.2%  1.78   1.61  0.0191   1.55             19.4% / 6.0%  3.39         1.88  0.0003
+               URINE low -> HR high   [range 33-67, order matters]
+TOGETHER   P             7.1% / 2.9%  2.18   1.87  0.0201   1.85             16.5% / 5.1%  3.13         2.13  0.0004
+               URINE low -> HR high   [range 25-75, order matters]
+Summary: HOLDS 12, TOGETHER 3, FALLS 0.
+
+HOLDS = belongs to the rise, not only to a troponin that was already high. Not a cause. The final proof is the TEST set.

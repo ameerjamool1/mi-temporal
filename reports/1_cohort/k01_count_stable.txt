@@ -1,0 +1,55 @@
+k01 – How many patients have a high but stable troponin? (counts only)
+Generated 2026-12-24 09:51
+Counts between 1 and 9 are shown as <10.
+
+
+========================================================================
+From all ICU stays
+========================================================================
+ICU stays whose first two tests are both high       11,535 stays  10,055 patients
+  + at most 24 h apart                              10,932 stays   9,620 patients
+  + patient never a case                             8,237 stays   7,463 patients
+  + no rise anywhere in the admission                5,507 stays   5,101 patients
+
+========================================================================
+Stable controls: the exclusions of the cohort
+========================================================================
+                                                         main   strict     wide
+first eligible stay per patient                         3,688    3,280    4,443
+  - a cardiac surgery in the admission                    309      293      401
+  - b acute MI = principal diagnosis                      314      312      465
+  - c angiography / PCI on or before t0                    88       81      129
+  - d troponin abnormal / rising earlier in admiss        <10      <10      <10
+  - e other cardiac / aortic principal diagnosis          389      355      455
+  - f cardiac chief complaint (discharge summary)         104       90      142
+  - g cardiac complaint at ED triage                       39       37       43
+  - h chronic dialysis / ESRD                             386      374      422
+  - RULE 6: < 6h in the ICU before t0                     182      162      210
+LEFT                                                    1,876    1,575    2,173
+   main    the two tests differ: at most 20% or 0.01
+   strict  the two tests differ: at most 20%
+   wide    the two tests differ: no rise and no fall of a third
+
+========================================================================
+Enough?
+========================================================================
+Type 2 cases: 536. Stable controls (main definition): 1,876 = 3.5 for every case.  ENOUGH
+In TRAIN (60%) about 1,126 controls and 322 cases.
+Of them in the present cohort as normal controls (another stay): 18
+
+========================================================================
+Who are they? (main definition, next to the type 2 cases)
+========================================================================
+                                    type 2 cases            stable controls         
+age, median (quartiles)             72 (61-82)              75 (63-84)              
+male                                304 / 536 (56.7%)       1,094 / 1,876 (58.3%)   
+chronic kidney disease (code)       155 / 536 (28.9%)       652 / 1,876 (34.8%)     
+died in hospital                    179 / 536 (33.4%)       461 / 1,876 (24.6%)     
+first troponin, median (quartiles)  0.05 (0.03-0.12)        0.07 (0.03-0.20)        
+hours ICU -> t0                     14.1 (9.1-27.3)         11.9 (8.8-18.2)         
+hours first test -> t0              7.8 (6.3-10.4)          7.3 (5.9-9.2)           
+first troponin 0.02-0.04            244 / 536 (45.5%)       648 / 1,876 (34.5%)     
+first troponin 0.05-0.09            128 / 536 (23.9%)       415 / 1,876 (22.1%)     
+first troponin 0.10-0.29            96 / 536 (17.9%)        477 / 1,876 (25.4%)     
+first troponin 0.30 and more        68 / 536 (12.7%)        336 / 1,876 (17.9%)     
+Nothing was compared but the starting point; no vital sign and no pattern was looked at. The TEST patients were not opened.

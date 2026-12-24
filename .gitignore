@@ -5,6 +5,7 @@
 !/requirements.txt
 !/config.example.yaml
 !/prepare_github.py
+!/run_all.py
 !/scripts/
 !/src/
 !/rules/
@@ -17,6 +18,7 @@
 !/src/**/*.py
 /rules/*
 !/rules/rules.csv
+!/rules/first_findings.csv
 /reports/**
 !/reports/**/
 !/reports/**/*.txt

@@ -1,0 +1,128 @@
+p01 – Kinds of injured patients (TRAIN only)
+Generated 2026-12-24 13:13
+Counts between 1 and 9 are shown as <10.
+
+Patients: 425 cases are grouped; 2,224 controls only for comparison. Rules fixed before the results (head of the script).
+
+========================================================================
+fixed population (arm F): GRADIENT, 3 groups
+========================================================================
+groups    weakest group comes back  all, mean  smallest group  silhouette   accepted
+2                             0.88       0.89             40%       0.095   yes
+3                             0.80       0.83             12%       0.092   yes
+4                             0.49       0.65             12%       0.078   no
+5                             0.55       0.69             11%       0.076   no
+6                             0.50       0.63             11%       0.062   no
+Separation of 3 groups against one continuous cloud: p = 0.249 -> NOT more than a cloud without groups: a division of a continuum, not natural types.
+
+What stands out in each group (hours of the window, against all cases; at least 0.4 standard deviations):
+  Group 1  n = 199 (47%): RR high less (-0.6), HR high less (-0.5), RR low more (+0.4), HR low more (+0.4)
+  Group 2  n = 175 (41%): RR high more (+0.6), HR high more (+0.6), HR low less (-0.4), RR low less (-0.4)
+  Group 3  n = 51 (12%): URINE falling more (+2.1), URINE rising more (+1.9), URINE high more (+1.6), URINE low less (-0.6)
+
+Uniqueness: where do the controls fall?
+                               Group 1   Group 2   Group 3
+cases (nearest group)              47%       41%       12%
+controls (nearest group)           56%       28%       16%
+injured, of all in the group       14%       22%       12%   (all patients 16%; p = 3.4e-07)
+
+Meaning: what the computer did not see, cases only (* = the groups differ, false discovery rate 5%)
+* died in hospital                       27%       44%       <10   p = 2.4e-06
+* Lactate (highest)                      2.2       3.4       2.0   p = 0.00015
+* admitted for: sepsis/infection         17%       33%       25%   p = 0.0016
+* admitted for: neurological             17%        6%       <10   p = 0.0016
+* vasopressor                            35%       51%       37%   p = 0.0053
+  hours in the ICU before the te        13.4      17.7      16.8   p = 0.036
+  admitted for: GI                       21%       13%       <10   p = 0.053
+  fluid bolus                            31%       42%       29%   p = 0.055
+  transfusion                            23%       13%       <10   p = 0.06
+  hours of the window                   10.4      12.0      12.0   p = 0.061
+  liver disease                          20%       26%       <10   p = 0.14
+  admitted for: respiratory               8%       13%       <10   p = 0.16
+  male                                   51%       61%       53%   p = 0.18
+  injury type 2 (rise on a raise         72%       80%       76%   p = 0.18
+  diabetes                               40%       34%       47%   p = 0.21
+  sedation                               45%       54%       49%   p = 0.22
+  atrial fibrillation                    38%       39%       51%   p = 0.22
+  hypertension                           70%       67%       78%   p = 0.29
+  cancer                                 18%       22%       <10   p = 0.33
+  ventilation                            46%       53%       51%   p = 0.4
+  age                                   72.0      71.0      73.0   p = 0.5
+  COPD                                   22%       19%       25%   p = 0.56
+  admitted for: cardiovascular            8%       <10       <10   p = 0.63
+  surgery before the ICU                  7%       10%       <10   p = 0.64
+  heart failure                          43%       40%       47%   p = 0.65
+  admitted for: other                    15%       14%       <10   p = 0.78
+  admitted for: trauma/injury            15%       17%       <10   p = 0.8
+  kidney disease                         25%       27%       29%   p = 0.81
+  Hb (lowest)                            9.7       9.7       9.4   p = 0.84
+
+Stories that are more frequent in a group than in the other cases (largest differences, up to 4)
+  Group 1: HR low -> RR low (22% / <10); HR low -> BP rises (27% / 8%); HR low -> URINE low (24% / 5%); HR low -> BP falls (25% / 7%)
+  Group 2: HR high -> SPO2 rises (35% / 4%); RR high -> SPO2 rises (37% / 6%); BP low -> RR high (37% / 8%); HR high -> RR high (34% / 7%)
+  Group 3: BP high -> URINE falls (47% / <10); BP falls -> URINE falls (47% / <10); BP falls -> URINE high (59% / 18%); BP rises -> URINE falls (41% / <10)
+
+========================================================================
+PeerNorm (arm P): GRADIENT, 3 groups
+========================================================================
+groups    weakest group comes back  all, mean  smallest group  silhouette   accepted
+2                             0.86       0.88             43%       0.090   yes
+3                             0.79       0.83             16%       0.090   yes
+4                             0.71       0.79             12%       0.077   no
+5                             0.50       0.63             12%       0.077   no
+6                             0.38       0.53             10%       0.061   no
+Separation of 3 groups against one continuous cloud: p = 0.174 -> NOT more than a cloud without groups: a division of a continuum, not natural types.
+
+What stands out in each group (hours of the window, against all cases; at least 0.4 standard deviations):
+  Group 1  n = 203 (48%): RR high less (-0.6), RR low more (+0.4), HR high less (-0.4)
+  Group 2  n = 156 (37%): RR high more (+0.7), HR high more (+0.6), RR low less (-0.5), HR low less (-0.5), URINE high less (-0.4), URINE low more (+0.4)
+  Group 3  n = 66 (16%): URINE high more (+1.7), URINE falling more (+1.6), URINE rising more (+1.4), URINE low less (-0.6), BP high more (+0.4)
+
+Uniqueness: where do the controls fall?
+                               Group 1   Group 2   Group 3
+cases (nearest group)              48%       37%       16%
+controls (nearest group)           55%       28%       18%
+injured, of all in the group       14%       20%       14%   (all patients 16%; p = 0.00084)
+
+Meaning: what the computer did not see, cases only (* = the groups differ, false discovery rate 5%)
+* died in hospital                       28%       44%       <10   p = 1.3e-05
+* Lactate (highest)                      2.3       3.5       1.9   p = 5.2e-05
+* vasopressor                            35%       53%       33%   p = 0.0011
+* hours in the ICU before the te        13.1      17.8      19.6   p = 0.0021
+* hours of the window                   10.1      12.0      12.0   p = 0.0045
+  fluid bolus                            33%       43%       24%   p = 0.016
+  admitted for: neurological             15%        7%       <10   p = 0.043
+  admitted for: GI                       21%       13%       <10   p = 0.08
+  cancer                                 19%       23%       <10   p = 0.099
+  sedation                               45%       56%       48%   p = 0.12
+  ventilation                            46%       56%       47%   p = 0.16
+  admitted for: sepsis/infection         21%       28%       29%   p = 0.18
+  liver disease                          24%       22%       <10   p = 0.22
+  transfusion                            21%       14%       18%   p = 0.23
+  atrial fibrillation                    37%       40%       48%   p = 0.28
+  hypertension                           67%       70%       77%   p = 0.29
+  male                                   53%       60%       52%   p = 0.29
+  admitted for: respiratory               9%       13%       <10   p = 0.38
+  Hb (lowest)                            9.6       9.9       9.1   p = 0.38
+  admitted for: trauma/injury            13%       18%       18%   p = 0.41
+  diabetes                               37%       38%       45%   p = 0.45
+  heart failure                          40%       42%       47%   p = 0.64
+  surgery before the ICU                  8%       10%       <10   p = 0.66
+  age                                   70.0      73.0      73.0   p = 0.74
+  COPD                                   20%       21%       24%   p = 0.77
+  admitted for: cardiovascular            6%        7%       <10   p = 0.78
+  kidney disease                         26%       28%       24%   p = 0.79
+  injury type 2 (rise on a raise         75%       75%       79%   p = 0.82
+  admitted for: other                    15%       14%       15%   p = 0.95
+
+Stories that are more frequent in a group than in the other cases (largest differences, up to 4)
+  Group 1: HR low -> URINE low (23% / <10); HR low -> BP rises (26% / 11%); RR low -> URINE low (22% / 7%); HR low -> RR low (17% / <10)
+  Group 2: RR high -> SPO2 rises (38% / 7%); HR high -> RR high (38% / 7%); HR high -> SPO2 rises (36% / 6%); BP low -> RR high (38% / 11%)
+  Group 3: BP high -> URINE falls (41% / <10); URINE high -> BP falls (48% / 9%); BP falls -> URINE high (55% / 18%); BP falls -> URINE falls (36% / <10)
+
+========================================================================
+Do the two ranges give the same groups?
+========================================================================
+Agreement (adjusted Rand index, 1 = the same, 0 = chance): 0.67
+
+'high' / 'low' = above / below what is expected. Names are given by people, after the results. TEST is the final proof.
