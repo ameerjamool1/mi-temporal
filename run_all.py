@@ -21,8 +21,11 @@ MAIN = [("cleaning of the other variables", "2_data/q02_clean_new.py"), ("PeerNo
         ("ranges", "4_abstraction/a00_ranges.py"), ("states", "4_abstraction/a01_states.py"), ("trends", "4_abstraction/a02_trends.py"),
         ("interval tables", "4_abstraction/a03_intervals_report.py"), ("patterns (KarmaLego)", "5_karmalego/b01_karmalego.py"),
         ("which stories are real", "5_karmalego/b02_stories.py"), ("do they belong to the RISE of the troponin", "5_karmalego/s03_same_start.py"),
-        ("the prediction model", "6_model/m05_with_start.py"), ("the profiles", "7_profiles/p01_phenotypes.py"),
-        ("the profiles: start, SOFA and deaths", "7_profiles/p02_profile_deaths.py"), ("stories with treatments", "8_treatments/t01_treatments.py")]
+        ("when the steps of a pattern happen", "5_karmalego/b03_timing.py"),
+        ("the prediction model", "6_model/m05_with_start.py"), ("measures of success of the model", "6_model/m07_metrics.py"),
+        ("first profiles, by time in the states", "7_profiles/p01_phenotypes.py"),
+        ("first profiles: start, SOFA and deaths", "7_profiles/p02_profile_deaths.py"),
+        ("the phenotypes, built from the patterns", "7_profiles/p03_phenotypes_by_patterns.py"), ("stories with treatments", "8_treatments/t01_treatments.py")]
 EXTRA = {"3_peernorm/x05_similarity_features.py": ["--cohort", str(LOCAL / "cohort.csv"), "--split", str(LOCAL / "split.csv")]}
 
 

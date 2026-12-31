@@ -1,7 +1,9 @@
 # mi_temporal
 
 **Temporal Phenotyping of Acute Myocardial Injury in Critically Ill Patients** (MIMIC-IV 3.1).
-Ameer Jamool, Elias Kanboura. Advisor: Prof. Yuval Shahar, Ben-Gurion University.
+Ameer Jamool, Elias Kanboura. Advisor: Prof. Yuval Shahar, Ben-Gurion University of the Negev.
+
+**This is the version presented at the project marathon, 24 December 2026.** No patient data are in this repository.
 
 What happens to the vital signs in the 12 hours **before** the troponin of an ICU patient rises, and can the order of the
 events tell apart who will have an injury?
@@ -20,10 +22,35 @@ events tell apart who will have an injury?
 ## Results (TRAIN)
 | | |
 |---|---|
-| **Patterns (KarmaLego)** | 15 stories hold with severity and SOFA made equal; 3 of them with both ranges: heart rate rises → oxygen rises → blood pressure low; respiratory rate rises → blood pressure falls → blood pressure low; respiratory rate rises → blood pressure low |
-| **Prediction** | AUC 0.72 over all patients, 0.66 between patients with the same start. The patterns explain, but do not add to the prediction |
-| **Profiles of the injured** | three groups on a continuum, not separate types: calm 47%, strained 41%, changes in urine 12%. Strained against calm: 44% / 27% died, odds ratio 1.72 with age and SOFA made equal (p = 0.033) |
-| **With treatments** | 18 stories, as a second layer. In many patients the oxygen rises after a treatment (ventilation or more oxygen) |
+| **Patterns (KarmaLego)** | 15 patterns stay different between injured and not injured patients with the same starting troponin, and with severity (SOFA), age and treatments made equal |
+| **Phenotypes of the injured** | 3 groups, built from the order of the events (below) |
+| **Prediction** | ROC-AUC 0.72. The patterns explain, but did not raise the AUC |
+| **With treatments** | 18 patterns, as a second layer |
+
+**Three of the patterns** (patients who started with a high troponin)
+
+| Pattern | Injured | Others |
+|---|---|---|
+| heart rate rises → oxygen rises → blood pressure low | 7.8% | 1.5% |
+| urine low → heart rate rises → heart rate high | 7.1% | 2.3% |
+| temperature low → heart rate high | 13.4% | 6.8% |
+
+**The phenotypes** (PeerNorm, 399 of the 425 injured patients)
+
+| Phenotype | Patients | Typical pattern | Died in hospital |
+|---|---|---|---|
+| 1. Low urine | 152 | blood pressure falls → urine low | 39% |
+| 2. Unstable oxygen | 137 | breathing high → oxygen falls | 39% |
+| 3. High urine | 110 | blood pressure falls → urine high | 12% |
+
+The gap in deaths between 1 and 3 stays with age and SOFA made equal (p = 0.001). The borders between the groups are not sharp, and
+the fixed range gives a different division (2 groups).
+
+**Measures of success of the model** (cross-validation, at the limit chosen to catch 80% of the injured)
+
+| Recall | Specificity | Precision | NPV | ROC-AUC | PR-AUC |
+|---|---|---|---|---|---|
+| 0.80 | 0.50 | 0.23 | 0.93 | 0.72 | 0.34 (chance 0.16) |
 
 These are associations, not causes. The patterns were chosen in TRAIN, so the numbers are a little too good until TEST.
 
@@ -47,9 +74,9 @@ Self-tests on invented data run first. It stops at the first error and names the
 | `2_data` | measurements, treatments, laboratory tests, SOFA; cleaning |
 | `3_peernorm` | the 30 similar patients of everyone. `n01` tests PeerNorm itself (run alone) |
 | `4_abstraction` | numbers → states → intervals. All settings are in `a_common.py` |
-| `5_karmalego` | `b01` finds the patterns, `b02` which are real, `s03` which belong to the rise of the troponin |
-| `6_model` | `m05` is the final model; `m01`, `m03`, `m04` are used by it |
-| `7_profiles` | the profiles of the injured patients and their deaths |
+| `5_karmalego` | `b01` finds the patterns, `b02` which are real, `s03` which belong to the rise of the troponin, `b03` when their steps happen |
+| `6_model` | `m05` is the final model, `m07` its measures of success; `m01`, `m03`, `m04` are used by it. |
+| `7_profiles` | `p03` the phenotypes, built from the patterns; `p01`, `p02` the first version, by the time in every state |
 | `8_treatments` | patterns with vasopressors, fluids, transfusion, ventilation, sedation |
 
 `rules/` literature thresholds and the 7 stories of the first search · `src/` shared code · `reports/` results, aggregate only ·
@@ -57,5 +84,5 @@ Self-tests on invented data run first. It stops at the first error and names the
 
 ## Privacy
 - Patient data stay in `data_local/` and never leave the computer. Counts below 10 are hidden in every report.
-- Before **every** push: `python prepare_github.py`. Push only after `ALL CLEAR`. The repository is private.
+- Before **every** push: `python prepare_github.py`. Push only after `ALL CLEAR`.
 - Nobody opens TEST before we all decide to, once.

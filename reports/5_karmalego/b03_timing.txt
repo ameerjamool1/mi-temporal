@@ -1,0 +1,107 @@
+b03 – When do the steps of the patterns happen? (injured TRAIN patients)
+Generated 2026-12-24 15:16
+Counts between 1 and 9 are shown as <10.
+
+start = hours after the start of step 1; lasts = hours; median (a quarter - three quarters).
+
+========================================================================
+HR rises -> SPO2 rises -> BP low   [fixed population]
+========================================================================
+33 patients. Step 1 starts  13.0 (12.0 - 15.0) hours before the troponin test.
+  1. HR rises       start   0.0 (0.0 - 0.0)   lasts   3.0 (2.0 - 4.0)
+  2. SPO2 rises     start   2.0 (1.0 - 3.0)   lasts   2.0 (1.0 - 3.0)   step 1 still going on: 45%
+  3. BP low         start   5.0 (3.0 - 6.0)   lasts   2.0 (2.0 - 4.0)   step 2 still going on: 39%
+
+========================================================================
+HR rises -> BP falls -> BP low   [fixed population]
+========================================================================
+65 patients. Step 1 starts  12.0 (10.0 - 14.0) hours before the troponin test.
+  1. HR rises       start   0.0 (0.0 - 0.0)   lasts   3.0 (1.0 - 4.0)
+  2. BP falls       start   2.0 (1.0 - 4.0)   lasts   2.0 (1.0 - 4.0)   step 1 still going on: 38%
+  3. BP low         start   5.0 (3.0 - 6.0)   lasts   3.0 (2.0 - 4.0)   step 2 still going on: 54%
+
+========================================================================
+RR rises -> BP falls -> BP low   [fixed population]
+========================================================================
+53 patients. Step 1 starts  13.0 (11.0 - 14.0) hours before the troponin test.
+  1. RR rises       start   0.0 (0.0 - 0.0)   lasts   2.0 (1.0 - 2.0)
+  2. BP falls       start   2.0 (1.0 - 3.0)   lasts   2.0 (1.0 - 4.0)   step 1 still going on: 28%
+  3. BP low         start   4.0 (3.0 - 7.0)   lasts   3.0 (2.0 - 4.0)   step 2 still going on: 53%
+
+========================================================================
+RR rises -> BP low   [fixed population]
+========================================================================
+88 patients. Step 1 starts  12.8 (10.9 - 14.0) hours before the troponin test.
+  1. RR rises       start   0.0 (0.0 - 0.0)   lasts   2.0 (1.0 - 2.2)
+  2. BP low         start   3.0 (2.0 - 5.0)   lasts   3.0 (2.0 - 4.0)   step 1 still going on: 16%
+
+========================================================================
+RR rises -> BP low -> RR rises   [fixed population]
+========================================================================
+27 patients. Step 1 starts  13.0 (12.0 - 14.5) hours before the troponin test.
+  1. RR rises       start   0.0 (0.0 - 0.0)   lasts   2.0 (1.0 - 2.0)
+  2. BP low         start   3.0 (2.0 - 4.0)   lasts   4.0 (2.0 - 6.0)   step 1 still going on: <10 patients
+  3. RR rises       start   5.0 (3.8 - 6.5)   lasts   2.0 (1.0 - 2.0)   step 2 still going on: almost always
+
+========================================================================
+HR rises -> SPO2 rises -> URINE low   [fixed population]
+========================================================================
+28 patients. Step 1 starts  12.0 (9.4 - 14.0) hours before the troponin test.
+  1. HR rises       start   0.0 (0.0 - 0.0)   lasts   2.0 (1.0 - 3.0)
+  2. SPO2 rises     start   2.0 (1.0 - 3.0)   lasts   2.0 (1.0 - 2.0)   step 1 still going on: <10 patients
+  3. URINE low      start   5.0 (3.8 - 7.0)   lasts   2.0 (1.0 - 3.0)   step 2 still going on: <10 patients
+
+========================================================================
+BP rises -> HR falls -> TEMP low   [fixed population]
+========================================================================
+23 patients. Step 1 starts  14.0 (12.0 - 14.5) hours before the troponin test.
+  1. BP rises       start   0.0 (0.0 - 0.0)   lasts   2.0 (1.0 - 3.0)
+  2. HR falls       start   2.0 (1.0 - 3.0)   lasts   2.0 (1.0 - 3.5)   step 1 still going on: <10 patients
+  3. TEMP low       start   6.0 (4.0 - 7.0)   lasts   4.0 (2.0 - 4.5)   step 2 still going on: <10 patients
+
+========================================================================
+URINE low -> HR rises -> HR high   [fixed population]
+========================================================================
+37 patients. Step 1 starts  14.0 (12.0 - 15.0) hours before the troponin test.
+  1. URINE low      start   0.0 (0.0 - 0.0)   lasts   6.0 (2.0 - 11.0)
+  2. HR rises       start   3.0 (2.0 - 4.0)   lasts   3.0 (2.0 - 4.0)   step 1 still going on: 70%
+  3. HR high        start   5.0 (4.0 - 6.0)   lasts   3.0 (2.0 - 5.0)   step 2 still going on: 70%
+
+========================================================================
+RR high -> HR rises -> RR rises   [fixed population]
+========================================================================
+26 patients. Step 1 starts  14.0 (12.0 - 15.0) hours before the troponin test.
+  1. RR high        start   0.0 (0.0 - 0.0)   lasts   5.5 (2.2 - 7.8)
+  2. HR rises       start   2.0 (1.0 - 4.0)   lasts   2.5 (1.0 - 3.0)   step 1 still going on: almost always
+  3. RR rises       start   5.0 (3.0 - 7.0)   lasts   1.5 (1.0 - 2.0)   step 2 still going on: 54%
+
+========================================================================
+URINE low -> HR rises -> RR rises   [fixed population]
+========================================================================
+29 patients. Step 1 starts  14.0 (13.0 - 15.0) hours before the troponin test.
+  1. URINE low      start   0.0 (0.0 - 0.0)   lasts   4.0 (2.0 - 12.0)
+  2. HR rises       start   3.0 (2.0 - 4.0)   lasts   3.0 (1.0 - 4.0)   step 1 still going on: almost always
+  3. RR rises       start   6.0 (3.0 - 7.0)   lasts   1.0 (1.0 - 2.0)   step 2 still going on: 45%
+
+========================================================================
+TEMP low -> HR high   [fixed population]
+========================================================================
+66 patients. Step 1 starts  15.0 (10.1 - 15.0) hours before the troponin test.
+  1. TEMP low       start   0.0 (0.0 - 0.0)   lasts   4.7 (3.0 - 7.0)
+  2. HR high        start   4.0 (2.0 - 6.8)   lasts   3.0 (2.0 - 5.0)   step 1 still going on: 58%
+
+========================================================================
+BP falls -> BP rises -> TEMP high   [PeerNorm]
+========================================================================
+43 patients. Step 1 starts  12.8 (11.0 - 14.0) hours before the troponin test.
+  1. BP falls       start   0.0 (0.0 - 0.0)   lasts   1.5 (1.0 - 2.0)
+  2. BP rises       start   2.0 (1.0 - 3.0)   lasts   2.0 (1.0 - 2.5)   step 1 still going on: <10 patients
+  3. TEMP high      start   5.0 (4.0 - 6.9)   lasts   2.0 (2.0 - 4.0)   step 2 still going on: <10 patients
+
+========================================================================
+URINE low -> HR rises -> BP rises   [PeerNorm]
+========================================================================
+28 patients. Step 1 starts  15.0 (13.0 - 15.0) hours before the troponin test.
+  1. URINE low      start   0.0 (0.0 - 0.0)   lasts   5.0 (2.0 - 10.2)
+  2. HR rises       start   2.5 (2.0 - 4.0)   lasts   3.0 (2.0 - 4.0)   step 1 still going on: 64%
+  3. BP rises       start   4.5 (4.0 - 6.0)   lasts   2.0 (1.0 - 3.0)   step 2 still going on: 50%

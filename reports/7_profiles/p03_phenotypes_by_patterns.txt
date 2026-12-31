@@ -1,0 +1,178 @@
+p03 – Phenotypes built from the patterns (TRAIN only)
+Generated 2026-12-24 14:19
+Counts between 1 and 9 are shown as <10.
+
+425 injured patients are grouped by the stories they had. Rules fixed before the results (head of the script).
+
+========================================================================
+PeerNorm (arm P): PHENOTYPES, 3 groups
+========================================================================
+1,166 stories; per injured patient, median 66 (from 7 to 240); grouped: 399 patients
+groups    weakest group comes back  all, mean  smallest group  silhouette   accepted
+2                             0.72       0.76             33%       0.113   no
+3                             0.76       0.80             28%       0.112   yes
+4                             0.48       0.63             20%       0.109   no
+5                             0.37       0.55             16%       0.116   no
+6                             0.39       0.52             13%       0.121   no
+3 groups against artificial patients, put together from parts of different patients: p = 0.030 -> REAL: the groups come from what happens together in one patient.
+
+The stories of each group: share in the group / in the other injured patients (largest differences, every pair of measures once)
+  GROUP 1   n = 152 (38%)
+        42% / 11%   TEMP low -> BP falls
+        36% / 6%    TEMP low -> BP high
+        43% / 17%   BP falls -> URINE low
+        41% / 16%   HR rises -> BP falls
+        41% / 16%   TEMP low -> BP rises
+        39% / 15%   BP rises -> HR falls
+        38% / 14%   HR high -> BP rises
+      time in the states: nothing stands out
+  GROUP 2   n = 137 (34%)
+        47% / 6%    BP low -> SPO2 rises
+        45% / 7%    RR high -> SPO2 rises
+        43% / 6%    BP low -> SPO2 falls
+        40% / 4%    RR high -> SPO2 falls
+        43% / 8%    SPO2 low -> RR falls
+        38% / <10   RR rises -> SPO2 low
+        38% / 6%    RR high -> SPO2 low
+      time in the states: SPO2 falling more, SPO2 low more, SPO2 rising more, RR high more
+  GROUP 3   n = 110 (28%)
+        55% / 13%   BP falls -> URINE high
+        40% / 3%    RR low -> URINE high
+        37% / 5%    HR low -> URINE high
+        44% / 12%   BP high -> URINE high
+        44% / 13%   BP rises -> URINE high
+        40% / 10%   TEMP low -> URINE high
+        41% / 12%   BP low -> URINE high
+      time in the states: URINE high more, URINE low less, RR high less, RR low more, HR high less, HR rising less
+
+What the computer did not see (* = the groups differ, false discovery rate 5%)
+                                     Group 1   Group 2   Group 3
+* number of stories                     97.5      92.0      36.0   p = 4.3e-10
+* SOFA                                   6.0       7.0       4.0   p = 2.9e-07
+* died in hospital                       39%       39%       12%   p = 1.5e-06
+* hours in the ICU before the te        16.6      18.8      12.2   p = 4.3e-05
+* hours of the window                   12.0      12.0       9.2   p = 0.00031
+* vasopressor                            50%       45%       27%   p = 0.00076
+* ventilation                            61%       46%       42%   p = 0.0034
+  admitted for: other                     9%       15%       20%   p = 0.027
+  sedation                               59%       47%       45%   p = 0.031
+  male                                   53%       63%       47%   p = 0.046
+  Lactate (highest)                      3.0       2.9       2.2   p = 0.048
+  admitted for: neurological             15%       <10       11%   p = 0.068
+  liver disease                          22%       26%       15%   p = 0.081
+  admitted for: respiratory               9%       16%        9%   p = 0.091
+  transfusion                            23%       13%       20%   p = 0.093
+  Hb (lowest)                            9.4       9.5      10.0   p = 0.15
+  fluid bolus                            42%       32%       34%   p = 0.17
+  surgery before the ICU                 11%        8%       <10   p = 0.21
+  COPD                                   22%       24%       16%   p = 0.31
+  admitted for: sepsis/infection         29%       25%       22%   p = 0.41
+  age                                   74.0      71.0      71.0   p = 0.44
+  cancer                                 19%       22%       15%   p = 0.44
+  kidney disease                         27%       28%       23%   p = 0.58
+  atrial fibrillation                    43%       38%       38%   p = 0.65
+  admitted for: GI                       18%       16%       14%   p = 0.67
+  hypertension                           72%       69%       73%   p = 0.71
+  diabetes                               38%       36%       41%   p = 0.76
+  heart failure                          42%       39%       44%   p = 0.79
+  injury type 2 (rise on a raise         76%       74%       76%   p = 0.85
+  started with a high troponin           76%       74%       76%   p = 0.85
+  admitted for: trauma/injury            16%       16%       18%   p = 0.86
+  admitted for: cardiovascular           <10       <10       <10   p = 0.9
+Not grouped, fewer than 5 stories: 26 injured patients.
+
+Deaths, age made equal: p = 0.0000.  Against group 1: group 2 odds ratio 1.02 (p 0.937), group 3 odds ratio 0.21 (p 0.000)
+Deaths, age and SOFA made equal: p = 0.0010.  Against group 1: group 2 odds ratio 0.95 (p 0.849), group 3 odds ratio 0.30 (p 0.001)
+Deaths, age, SOFA, hours and number of stories made equal: p = 0.0001.  Against group 1: group 2 odds ratio 0.97 (p 0.922), group 3 odds ratio 0.24 (p 0.000)
+USEFUL (deaths differ also among equally sick patients): YES
+
+Share injured in each group          Group 1   Group 2   Group 3
+  started high                           26%       26%       18%   (p = 0.0099)
+  started normal                          9%       11%        6%   (p = 0.047)
+Agreement with the profiles of p01 (time in the states): 0.11
+
+========================================================================
+fixed population (arm F): PHENOTYPES, 2 groups
+========================================================================
+1,122 stories; per injured patient, median 62 (from 7 to 224); grouped: 397 patients
+groups    weakest group comes back  all, mean  smallest group  silhouette   accepted
+2                             0.78       0.78             45%       0.106   yes
+3                             0.63       0.71             32%       0.109   no
+4                             0.67       0.68             18%       0.117   no
+5                             0.53       0.63             17%       0.117   no
+6                             0.36       0.54             11%       0.121   no
+2 groups against artificial patients, put together from parts of different patients: p = 0.030 -> REAL: the groups come from what happens together in one patient.
+
+The stories of each group: share in the group / in the other injured patients (largest differences, every pair of measures once)
+  GROUP 1   n = 220 (55%)
+        29% / <10   BP falls -> RR low
+        35% / 12%   TEMP low -> BP rises
+        35% / 14%   TEMP low -> BP falls
+        25% / <10   BP rises -> RR low
+        23% / <10   TEMP low -> RR low
+        23% / <10   BP falls -> HR low
+        26% / 7%    BP low -> RR low
+      time in the states: RR high less
+  GROUP 2   n = 177 (45%)
+        42% / <10   BP low -> RR high
+        41% / <10   RR high -> SPO2 rises
+        37% / <10   RR high -> SPO2 falls
+        34% / <10   SPO2 low -> RR high
+        37% / 5%    HR high -> RR high
+        33% / <10   HR high -> SPO2 falls
+        34% / 5%    HR high -> SPO2 rises
+      time in the states: RR high more, RR low less
+
+What the computer did not see (* = the groups differ, false discovery rate 5%)
+                                     Group 1   Group 2
+* died in hospital                       23%       42%   p = 0.00011
+  number of stories                     61.0      81.0   p = 0.0044
+  SOFA                                   5.0       7.0   p = 0.0074
+  admitted for: neurological             14%        7%   p = 0.03
+  COPD                                   18%       25%   p = 0.081
+  vasopressor                            39%       47%   p = 0.096
+  Hb (lowest)                            9.8       9.5   p = 0.13
+  transfusion                            22%       15%   p = 0.13
+  diabetes                               42%       34%   p = 0.13
+  admitted for: respiratory               9%       14%   p = 0.16
+  Lactate (highest)                      2.6       2.9   p = 0.22
+  hours in the ICU before the te        15.0      17.9   p = 0.28
+  admitted for: sepsis/infection         24%       28%   p = 0.41
+  hypertension                           72%       68%   p = 0.45
+  cancer                                 18%       21%   p = 0.5
+  male                                   54%       58%   p = 0.55
+  age                                   71.5      72.0   p = 0.58
+  fluid bolus                            38%       35%   p = 0.59
+  sedation                               52%       49%   p = 0.59
+  liver disease                          20%       23%   p = 0.61
+  kidney disease                         25%       28%   p = 0.62
+  admitted for: trauma/injury            17%       15%   p = 0.69
+  ventilation                            51%       49%   p = 0.72
+  injury type 2 (rise on a raise         75%       77%   p = 0.76
+  started with a high troponin           75%       77%   p = 0.76
+  surgery before the ICU                  8%        9%   p = 0.77
+  admitted for: GI                       15%       16%   p = 0.81
+  heart failure                          43%       41%   p = 0.84
+  hours of the window                   12.0      12.0   p = 0.89
+  admitted for: cardiovascular            6%        6%   p = 0.93
+  admitted for: other                    14%       14%   p = 1
+  atrial fibrillation                    39%       40%   p = 1
+Not grouped, fewer than 5 stories: 28 injured patients.
+
+Deaths, age made equal: p = 0.0000.  Against group 1: group 2 odds ratio 2.44 (p 0.000)
+Deaths, age and SOFA made equal: p = 0.0014.  Against group 1: group 2 odds ratio 2.21 (p 0.002)
+Deaths, age, SOFA, hours and number of stories made equal: p = 0.0002.  Against group 1: group 2 odds ratio 2.60 (p 0.000)
+USEFUL (deaths differ also among equally sick patients): YES
+
+Share injured in each group          Group 1   Group 2
+  started high                           22%       24%   (p = 0.5)
+  started normal                          7%       11%   (p = 0.041)
+Agreement with the profiles of p01 (time in the states): 0.28
+
+========================================================================
+SUMMARY
+========================================================================
+PeerNorm           PHENOTYPES, 3 groups, weakest comes back 0.76; useful: YES
+fixed population   PHENOTYPES, 2 groups, weakest comes back 0.78; useful: YES
+The same groups with both ranges: agreement 0.23 -> NO (1 = the same, 0 = chance)
+Group numbers of the two ranges need not match. Names are given by people. The final proof is the TEST set.

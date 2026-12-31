@@ -4,6 +4,7 @@ Run from PyCharm before the first upload and before every later push.
 
 1  writes .gitignore: EVERYTHING is blocked, and only this is allowed: README, requirements, config.example.yaml, this
    file, run_all.py, scripts/ and src/ (.py), rules/ (2 lists without patients), reports/ (.txt only, aggregate numbers).
+   Files that are not part of the project marathon presentation are not uploaded (list below). Nothing is deleted.
    data_local/, config.yaml, archive/, figures/ and any new folder stay on this computer.
 2  writes config.example.yaml: config.yaml without the private folder names.
 3  looks inside every file that would be uploaded for patient numbers, hospital dates, passwords and private paths, and
@@ -39,10 +40,23 @@ IGNORE = """# Everything is blocked. Only what is listed below may be uploaded.
 /reports/**
 !/reports/**/
 !/reports/**/*.txt
+# Not part of the project marathon presentation (24.12.2026): stays on this computer until we decide to add it.
+/scripts/2_data/v02_*
+/scripts/3_peernorm/n0[2-7]_*
+/scripts/5_karmalego/s04_*
+/scripts/6_model/m0[689]_*
+/scripts/6_model/m1[0-9]_*
+/reports/2_data/v02_*
+/reports/3_peernorm/n0[2-7]_*
+/reports/5_karmalego/s04_*
+/reports/6_model/m0[689]_*
+/reports/6_model/m1[0-9]_*
+/reports/6_model/m07_small_network.txt
 _old*/
 __pycache__/
 .DS_Store
 """
+LATER = re.compile(r"/(v02|n0[2-7]|s04|m0[689]|m1\d)_|/m07_small_network\.txt$")          # the same list, for the time before git exists here
 SEARCH = [("a patient / admission / stay number", re.compile(r"(?<![\d.])[123]\d{7}(?![\d.])"), True),
           ("a hospital date", re.compile(r"\b2[12]\d\d-\d\d-\d\d\b"), False),                  # the self-tests in .py use invented dates
           ("a private folder", re.compile(r"/Users/|/home/|C:\\\\Users"), True),
@@ -59,6 +73,8 @@ def allowed(p):
     """The same rule as .gitignore, for the time before git exists here."""
     s = p.relative_to(ROOT).as_posix()
     if "__pycache__" in s or any(q.startswith("_old") for q in p.parts):
+        return False
+    if LATER.search(s):
         return False
     return (s in (".gitignore", "README.md", "requirements.txt", "config.example.yaml", "prepare_github.py", "run_all.py", "rules/rules.csv", "rules/first_findings.csv")
             or (s.startswith(("scripts/", "src/")) and s.endswith(".py")) or (s.startswith("reports/") and s.endswith(".txt")))

@@ -1,0 +1,26 @@
+p03 – Map of the groups (TRAIN only)
+Generated 2026-12-24 13:32
+Counts between 1 and 9 are shown as <10.
+
+
+========================================================================
+PeerNorm (arm P): 425 cases, 3 groups
+========================================================================
+The two axes hold 12% + 11% = 23% of the differences between patients.
+Axis 1: RR low / HR low  <->  RR high / HR high
+Axis 2: BP low / URINE low  <->  URINE high / BP high
+Group 1  (n = 203): less often RR high, RR low   centre (-1.0, -0.7)
+Group 2  (n = 156): RR high, HR high   centre (+1.6, +0.0)
+Group 3  (n = 66): URINE high, URINE falling   centre (-0.8, +2.3)
+
+========================================================================
+fixed population (arm F): 425 cases, 3 groups
+========================================================================
+The two axes hold 13% + 11% = 23% of the differences between patients.
+Axis 1: HR low / RR low  <->  RR high / HR high
+Axis 2: URINE low / BP low  <->  URINE high / URINE falling
+Group 1  (n = 199): less often RR high, less often HR high   centre (-1.2, -0.6)
+Group 2  (n = 175): RR high, HR high   centre (+1.5, -0.1)
+Group 3  (n = 51): URINE falling, URINE rising   centre (-0.7, +2.8)
+
+PCA does not know the groups. Whether they are types or a continuum is decided in p01, not by this picture.
